@@ -8,6 +8,10 @@
 <meta property="og:description" content="노드로 생각하는 합성가를 위한 무료 컴포지터">
 <meta property="og:image" content="https://lumacatapp.com/img/hero.jpg">
 <title>Lumacat Compositor</title>
+<link rel="alternate" hreflang="ko" href="https://lumacatapp.com/">
+<link rel="alternate" hreflang="en" href="https://lumacatapp.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://lumacatapp.com/en/">
+<script>(function(){var p=null;try{p=localStorage.getItem("lc.lang")}catch(e){}var ko=/^ko\b/i.test(navigator.language||"");if(p==="en"||(!p&&!ko))location.replace("/en/"+location.hash)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -41,6 +45,8 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .logo i { color: var(--amber); font-style: normal; }
 nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--mute); }
 nav a { text-decoration: none; }
+.lang { font: 600 13px/1 var(--mono, monospace); color: var(--mute); text-decoration: none; border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; white-space: nowrap; }
+.lang:hover, .lang:focus-visible { color: var(--ink); border-color: var(--mute); }
 nav a:hover, nav a:focus-visible { color: var(--ink); }
 
 .hero { padding-block: 40px 24px; display: grid; gap: 28px; }
@@ -140,6 +146,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     <nav aria-label="페이지 안 이동">
       <a href="#edge">특별한 노드</a><a href="#comp">합성</a><a href="#ai">AI 매트</a><a href="#film">필름 룩</a><a href="#edit">편집</a><a href="#all">전체 기능</a><a href="#specs">사양</a><a href="#download">다운로드</a>
     </nav>
+    <a class="lang" href="/en/" lang="en" onclick="try{localStorage.setItem('lc.lang','en')}catch(e){}">English</a>
   </header>
 
   <section class="hero">
@@ -170,7 +177,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       <article class="nc"><span class="node io">Edit + Color 페이지</span><p>합성, 컷 편집, 컬러 그레이딩, 자막이 한 프로그램 안에. 샷을 고치면 편집 타임라인에 바로 반영돼요.</p></article>
       <article class="nc"><span class="node io">자동 편집</span><p>장면 감지, 음악 비트 맞춤, 무음 컷, 하이라이트 러프 컷을 눌러서 한 번에.</p></article>
       <article class="nc"><span class="node fx">Look 메뉴</span><p>3D 렌더러 컴포지터에서 쓰던 효과를 한곳에. 글로우, 렌즈 고스트, 포그 글로우, 스타 필터, 쿠와하라 페인팅, 포스터라이즈.</p></article>
-      <article class="nc"><span class="node io">브라우저 버전</span><p>설치 없이 링크만 열면 같은 프로그램이 떠요. 다른 컴퓨터에서 급하게 확인할 때.</p></article>
+      <article class="nc"><span class="node io">파이썬 · .nk</span><p>파이썬 콘솔로 반복 작업을 자동화하고, .nk 스크립트를 가져오고 내보내요. 쓰던 파이프라인에 바로 끼워요.</p></article>
     </div>
   </section>
 
