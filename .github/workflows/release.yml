@@ -1,14 +1,23 @@
-name: Remove full release
+name: Publish release
 on:
   push:
     branches: [dist]
 permissions:
   contents: write
 jobs:
-  remove:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - name: Delete v1.19.0 release and tag
+      - uses: actions/checkout@v4
+      - name: Join parts and check
+        run: |
+          cat parts/Lumacat-Setup-1.19.1.zip.part* > Lumacat-Setup-1.19.1.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.19.1.zip" | sha256sum -c -
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release delete v1.19.0 --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+        run: |
+          gh release create v1.19.1 Lumacat-Setup-1.19.1.zip \
+            --target main --title "Lumacat 1.19.1" \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 무료판은 렌더와 내보내기가 1920×1080까지이고, Pro 키를 넣으면 해상도 제한이 풀립니다. 홈페이지: https://lumacatapp.com" \
+            || gh release upload v1.19.1 Lumacat-Setup-1.19.1.zip --clobber
