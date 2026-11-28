@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Lumacat(루마캣): 노드 기반 무료 컴포지터. 합성, 3D, 카메라 트래킹, AI 매트, 컬러, 편집.">
+<meta property="og:title" content="Lumacat Compositor">
+<meta property="og:description" content="노드로 생각하는 합성가를 위한 무료 컴포지터">
+<meta property="og:image" content="https://lumacatapp.com/img/hero.jpg">
+<title>Lumacat Compositor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a node graph runs down the page. Each section is a "node" on a wire, ending in a Write node = download. */
+:root {
+  color-scheme: dark;
+  --ground: #121418;      /* graphite with a cool bias, like the app's viewer surround */
+  --panel: #1b1e24;
+  --line: #2c313a;
+  --ink: #e9e6df;
+  --mute: #9aa0aa;
+  --amber: #f2a33a;       /* the app's own Comp-tab orange */
+  --wire: #e8c547;        /* node-graph wire yellow */
+  --node-3d: #e0607e;
+  --node-ai: #3fd0d8;
+  --node-io: #8fb2ef;
+  --display: "Bricolage Grotesque", "IBM Plex Sans KR", system-ui, sans-serif;
+  --body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; } img { max-width: 100%; }
+html { background: var(--ground); }
+body { background: var(--ground); color: var(--ink); font: 400 16px/1.7 var(--body); word-break: keep-all; overflow-wrap: break-word; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.draft { background: #2a2210; color: var(--amber); font: 500 13px/1.4 var(--mono); text-align: center; padding-block: 8px; letter-spacing: .02em; }
+
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+.logo { font: 800 26px/1 var(--display); letter-spacing: -.02em; }
+.logo i { color: var(--amber); font-style: normal; }
+nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--mute); }
+nav a { text-decoration: none; }
+nav a:hover, nav a:focus-visible { color: var(--ink); }
+
+.hero { padding-block: 40px 24px; display: grid; gap: 28px; }
+.hero h1 { font: 800 clamp(40px, 7vw, 84px)/1.02 var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; max-width: 17ch; }
+.hero h1 em { font-style: normal; color: var(--amber); }
+.hero p.lede { font-size: clamp(17px, 2vw, 20px); color: var(--mute); max-width: 40ch; margin: 0; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 6px; font: 600 15px/1 var(--body); text-decoration: none; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn.pri { background: var(--amber); border-color: var(--amber); color: #1a1206; }
+.btn:focus-visible { outline: 2px solid var(--wire); outline-offset: 2px; }
+.meta { font: 400 13px/1.5 var(--mono); color: var(--mute); }
+
+/* the hero's node strip */
+.strip { display: flex; align-items: center; flex-wrap: wrap; gap: 0; font: 600 14px/1 var(--mono); }
+.node { padding: 9px 14px; border-radius: 7px; color: #10131a; white-space: nowrap; }
+.node.io { background: var(--node-io); } .node.ai { background: var(--node-ai); } .node.fx { background: var(--amber); } .node.d3 { background: var(--node-3d); }
+.wire { width: 34px; height: 2px; background: var(--wire); position: relative; }
+.wire::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left-color: var(--wire); }
+
+.shot { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
+.shot img { display: block; width: 100%; height: auto; }
+
+/* sections hang off a vertical wire */
+.graph { position: relative; padding-block: 40px 20px; }
+.sec { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; padding-block: 44px; border-top: 1px solid var(--line); }
+.sec.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.sec.flip .txt { order: 2; }
+.tag { display: inline-block; font: 600 12px/1 var(--mono); padding: 7px 10px; border-radius: 5px; color: #10131a; letter-spacing: .04em; }
+.sec h2 { font: 800 clamp(26px, 3.4vw, 38px)/1.12 var(--display); letter-spacing: -.02em; margin: 14px 0 12px; text-wrap: balance; }
+.sec p { color: var(--mute); margin: 0 0 14px; max-width: 46ch; }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+.sec li { padding-left: 18px; position: relative; }
+.sec li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--wire); }
+
+.swatch { display: grid; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 22px; }
+.sw-h, .sw-r { display: grid; grid-template-columns: 84px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.sw-h span { font: 600 12px/1 var(--mono); color: var(--mute); }
+.sw-r span { font-size: 14px; color: var(--ink); }
+.sw-r i { display: block; height: 44px; border-radius: 4px; }
+.swatch figcaption { margin-top: 8px; }
+.edge { border-top: 1px solid var(--line); padding-block: 48px; }
+.edge h2 { font: 800 clamp(28px, 4vw, 46px)/1.08 var(--display); letter-spacing: -.025em; margin: 0 0 14px; text-wrap: balance; }
+.edge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.nc { display: grid; gap: 12px; align-content: start; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.nc .node { justify-self: start; font: 600 14px/1 var(--mono); }
+.nc p { margin: 0; color: var(--mute); font-size: 15px; }
+.flow, .all { border-top: 1px solid var(--line); padding-block: 48px; }
+.flow h2, .all h2 { font: 800 clamp(26px, 3.4vw, 38px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+.flow-lede { color: var(--mute); max-width: 56ch; margin: 0 0 26px; }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.key { display: grid; gap: 8px; align-content: start; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.key b { font-size: 17px; }
+.key span { color: var(--mute); font-size: 14px; }
+kbd { display: inline-block; justify-self: start; font: 600 14px/1 var(--mono); padding: 8px 11px; border-radius: 5px; background: var(--ground); border: 1px solid var(--line); border-bottom-width: 3px; color: var(--amber); }
+.kk { display: flex; gap: 6px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px 32px; }
+.cols h3 { font: 600 12px/1.3 var(--mono); color: var(--amber); letter-spacing: .06em; margin: 0 0 10px; }
+.cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+.cols li { padding-left: 16px; position: relative; }
+.cols li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 2px; background: var(--wire); }
+.specs { border-top: 1px solid var(--line); padding-block: 48px; }
+.specs h2 { font: 800 clamp(26px, 3.4vw, 38px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 22px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.cell { background: var(--panel); padding: 20px; }
+.cell b { display: block; font: 600 12px/1.3 var(--mono); color: var(--amber); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+.cell span { font-size: 15px; color: var(--ink); }
+.codecs { font-family: var(--mono); font-size: 13px; color: var(--mute); }
+
+.write { border-top: 1px solid var(--line); padding-block: 56px; display: grid; gap: 18px; justify-items: start; }
+.write .node { font: 600 15px/1 var(--mono); }
+.write h2 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); letter-spacing: -.03em; margin: 0; }
+.req { font-size: 14px; color: var(--mute); max-width: 60ch; }
+footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 13px/1.6 var(--mono); color: var(--mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .sec, .sec.flip { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sec.flip .txt { order: 0; }
+  nav { display: none; }
+  .wire { width: 18px; }
+  .strip { row-gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wire { animation: pulse 2.4s ease-in-out infinite; }
+  .wire:nth-child(4) { animation-delay: .3s; } .wire:nth-child(6) { animation-delay: .6s; } .wire:nth-child(8) { animation-delay: .9s; }
+  @keyframes pulse { 50% { opacity: .45; } }
+}
+</style>
+</head>
+<body>
+
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">lumacat<i>.</i></div>
+    <nav aria-label="페이지 안 이동">
+      <a href="#edge">특별한 노드</a><a href="#comp">합성</a><a href="#ai">AI 매트</a><a href="#film">필름 룩</a><a href="#edit">편집</a><a href="#all">전체 기능</a><a href="#specs">사양</a><a href="#download">다운로드</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="strip" aria-label="노드 예시: Read, Segment, FilmMatch, ScanlineRender, Write">
+      <span class="node io">Read1</span><span class="wire"></span><span class="node ai">Segment1</span><span class="wire"></span><span class="node fx">FilmMatch1</span><span class="wire"></span><span class="node d3">ScanlineRender1</span><span class="wire"></span><span class="node io">Write1</span>
+    </div>
+    <h1>노드로 생각하는 합성가를 위한 <em>무료</em> 컴포지터</h1>
+    <p class="lede">32비트 플로트 노드 합성, 3D, 카메라 트래킹, AI 매트, 컬러, 편집까지. 설치 없이 브라우저에서 열거나 Windows에 설치해서 써요.</p>
+    <div class="cta">
+      <a class="btn pri" href="https://github.com/bluestar1202/lumacat/releases/latest/download/Lumacat-Setup-1.19.0.zip">Windows용 받기 · 1.19.0</a>
+      <a class="btn" href="https://claude.ai/artifact/GzBcMZBd2Zk4PTTUNhKfWu" target="_blank" rel="noopener">브라우저에서 열기</a>
+    </div>
+    <div class="meta">Windows 10/11 64비트 · GPU 가속(WebGL2) · 한국어 / English</div>
+    <figure class="shot" style="margin:8px 0 0"><img src="img/hero.jpg" width="1800" height="1013" alt="루마캣 Comp 페이지: 우주비행사 사진에 Segment와 Depth 노드가 연결된 노드 그래프"></figure>
+  </section>
+
+  <section class="edge" id="edge">
+    <h2>다른 컴포지터엔 없는 노드들</h2>
+    <p class="flow-lede">비싼 합성 프로그램에서도 따로 플러그인을 사야 하거나 아예 없는 기능을 기본으로 넣었어요. 전부 무료예요.</p>
+    <div class="edge-grid">
+      <article class="nc"><span class="node fx">FilmMatch</span><p>좋아하는 영화 스틸 한 장을 넣으면 빨강, 피부, 하늘, 초록을 색 계열별로 맞추고 톤, 할레이션까지 옮겨요. CG를 필름처럼.</p></article>
+      <article class="nc"><span class="node fx">GrainMatch</span><p>레퍼런스의 그레인 크기, 밝기별 세기, 채널별 색을 분석해서 매 프레임 새로 만들어요. 플레이트 그레인 맞추기를 자동으로.</p></article>
+      <article class="nc"><span class="node ai">Segment</span><p>점 몇 개만 찍으면 사람과 물체 매트가 나와요. 로토 몇 시간을 몇 분으로. 내 컴퓨터에서 돌아가요.</p></article>
+      <article class="nc"><span class="node ai">Depth</span><p>한 장의 영상에서 깊이 맵을 만들어서 Defocus, 안개, 리라이트에 바로 써요.</p></article>
+      <article class="nc"><span class="node ai">MatteRefine</span><p>머리카락이나 털처럼 거친 경계를 원본 이미지에 맞춰 다듬어요.</p></article>
+      <article class="nc"><span class="node d3">CameraTracker</span><p>추가 구매 없이 기본 포함. 휴대폰으로 찍은 걸어가는 영상도 풀려요(직접 테스트: 518프레임, 평균 오차 1px 이하).</p></article>
+      <article class="nc"><span class="node d3">SmartVector</span><p>얼굴이나 옷처럼 휘는 표면에 문신, 로고, 수정 페인트를 한 프레임만 그려서 끝까지 붙여요.</p></article>
+      <article class="nc"><span class="node io">NotchLC 출력</span><p>미디어 서버와 LED 무대용 NotchLC를 바로 렌더해요. 알파 포함. 다른 변환 툴이 필요 없어요.</p></article>
+      <article class="nc"><span class="node io">Edit + Color 페이지</span><p>합성, 컷 편집, 컬러 그레이딩, 자막이 한 프로그램 안에. 샷을 고치면 편집 타임라인에 바로 반영돼요.</p></article>
+      <article class="nc"><span class="node io">자동 편집</span><p>장면 감지, 음악 비트 맞춤, 무음 컷, 하이라이트 러프 컷을 눌러서 한 번에.</p></article>
+      <article class="nc"><span class="node fx">Look 메뉴</span><p>3D 렌더러 컴포지터에서 쓰던 효과를 한곳에. 글로우, 렌즈 고스트, 포그 글로우, 스타 필터, 쿠와하라 페인팅, 포스터라이즈.</p></article>
+      <article class="nc"><span class="node io">브라우저 버전</span><p>설치 없이 링크만 열면 같은 프로그램이 떠요. 다른 컴퓨터에서 급하게 확인할 때.</p></article>
+    </div>
+  </section>
+
+  <div class="graph">
+    <section class="sec" id="comp">
+      <div class="txt">
+        <span class="tag" style="background:var(--node-3d)">3D · TRACK</span>
+        <h2>카메라를 풀고, 3D를 그 자리에 붙여요</h2>
+        <p>CameraTracker가 실사 영상에서 카메라 움직임을 풀고, 포인트 클라우드 위에 카드와 3D 물체를 올려 ScanlineRender로 바로 합성해요.</p>
+        <ul><li>카메라 가져오기: .chan · FBX · glTF · Alembic</li><li>Card · Cube · Sphere · Project3D</li><li>PlanarTracker · Stabilize · SmartVector</li></ul>
+      </div>
+      <figure class="shot" style="margin:0"><img src="img/track.jpg" width="1800" height="1080" alt="CameraTracker 트랙 포인트 오버레이와 3D 씬 노드 그래프" loading="lazy"></figure>
+    </section>
+
+    <section class="sec flip" id="ai">
+      <div class="txt">
+        <span class="tag" style="background:var(--node-ai)">AI · LOCAL</span>
+        <h2>클릭 몇 번으로 매트, 깊이까지</h2>
+        <p>점 몇 개만 찍으면 Segment가 사람과 물체를 따내고, Depth가 깊이 맵을 만들어요. 모델은 내 컴퓨터에서 돌아가서 영상이 밖으로 나가지 않아요.</p>
+        <ul><li>Segment · Depth · MatteRefine</li><li>키잉: 블루/그린 스크린, 디스필</li><li>파티클 · 딥 합성 · 익스프레션</li></ul>
+      </div>
+      <figure class="shot" style="margin:0"><img src="img/particles.jpg" width="1800" height="1080" alt="ParticleEmitter 노드로 만든 파티클 구름" loading="lazy"></figure>
+    </section>
+
+    <section class="sec" id="film">
+      <div class="txt">
+        <span class="tag" style="background:var(--amber)">COLOR · FILM</span>
+        <h2>레퍼런스 스틸 한 장으로 필름 발색 맞추기</h2>
+        <p>FilmMatch는 좋아하는 영화 스틸을 넣으면 색별 발색, 톤, 그레인, 할레이션까지 내 CG 렌더에 옮겨요. 결과는 .cube LUT로도 뽑을 수 있어요.</p>
+        <ul><li>ACES 2.0 · OCIO 설정 불러오기 · 카메라 로그</li><li>Color 페이지: 커브, 퀄리파이어, 파워 윈도우</li><li>GrainMatch · PhotoDevelop 필름 프로필</li></ul>
+      </div>
+      <figure class="swatch" style="margin:0" aria-label="FilmMatch 예시: 색 계열별로 렌더 색이 레퍼런스 발색 쪽으로 옮겨가는 모습">
+        <div class="sw-h"><span></span><span>렌더</span><span>레퍼런스</span><span>FilmMatch</span></div>
+        <div class="sw-r"><span>빨강</span><i style="background:#e0282c"></i><i style="background:#a8342a"></i><i style="background:#ad3a2d"></i></div>
+        <div class="sw-r"><span>피부</span><i style="background:#e9a98a"></i><i style="background:#c58a63"></i><i style="background:#c98e69"></i></div>
+        <div class="sw-r"><span>하늘</span><i style="background:#4f9be8"></i><i style="background:#6f93a6"></i><i style="background:#6c94ab"></i></div>
+        <div class="sw-r"><span>초록</span><i style="background:#3cc35a"></i><i style="background:#6e8a4a"></i><i style="background:#6a8c4d"></i></div>
+        <div class="sw-r"><span>하이라이트</span><i style="background:#fbfbfb"></i><i style="background:#f1e3c4"></i><i style="background:#f2e4c6"></i></div>
+        <figcaption class="meta">예시 색이에요. 실제 결과는 레퍼런스마다 달라요.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec flip" id="edit">
+      <div class="txt">
+        <span class="tag" style="background:var(--node-io)">EDIT · DELIVER</span>
+        <h2>편집하고, 자막 넣고, 바로 납품까지</h2>
+        <p>Edit 페이지에서 컷 편집, 자막, 타이틀, 오디오 믹스를 하고 합성 샷은 링크로 그대로 이어져요. 자동 편집은 장면 감지, 비트 맞춤, 무음 컷을 해줘요.</p>
+        <ul><li>자동 자막(로컬 음성 인식) · SRT/VTT</li><li>멀티캠 · 프록시 · 여러 타임라인</li><li>렌더 큐 · 백그라운드 렌더</li></ul>
+      </div>
+      <figure class="shot" style="margin:0"><img src="img/edit.jpg" width="1500" height="900" alt="Edit 페이지 타임라인에 자막 트랙과 타이틀" loading="lazy"></figure>
+    </section>
+  </div>
+
+  <section class="flow" id="flow">
+    <h2>손에 익은 그대로, 더 빠르게</h2>
+    <p class="flow-lede">합성 일을 매일 하는 사람이 쓰면서 하나씩 요청해 만든 기능들이에요. 단축키와 노드 이름은 업계에서 쓰는 방식 그대로라 처음 열어도 손이 먼저 알아요.</p>
+    <div class="keys">
+      <div class="key"><span class="kk"><kbd>Q</kbd></span><b>퀵 메뉴</b><span>자주 쓰는 노드와 메뉴를 마우스 자리에 바로 띄워요. 아무 노드나 메뉴 항목을 오른쪽 클릭해서 넣고 빼요.</span></div>
+      <div class="key"><span class="kk"><kbd>Tab</kbd></span><b>노드 검색</b><span>이름 몇 글자로 노드를 찾고, 빈 칸일 땐 최근 쓴 노드 3개와 퀵 메뉴가 같이 떠요.</span></div>
+      <div class="key"><span class="kk"><kbd>Shift</kbd><kbd>6</kbd></span><b>Color 페이지</b><span>노드 그래프에서 바로 컬러 페이지로. 스틸 저장, 와이프, 그레이드 복사까지.</span></div>
+      <div class="key"><span class="kk"><kbd>F</kbd><kbd>Space</kbd></span><b>익숙한 뷰어</b><span>화면 맞춤, 패널 최대화, 1/2 키로 뷰어 연결. 키 프레임은 기본 Linear.</span></div>
+    </div>
+  </section>
+
+  <section class="all" id="all">
+    <h2>전체 기능</h2>
+    <div class="cols">
+      <div><h3>합성</h3><ul><li>32비트 플로트 노드 그래프</li><li>키잉 · 디스필 · 매트 다듬기</li><li>Defocus · 렌즈 블러 · 필름 그레인 (실제 필름 스톡)</li><li>STMap · LensDistortion · CornerPin</li><li>RotoPaint · 툴셋 · 익스프레션</li><li>파티클 · 딥 합성</li></ul></div>
+      <div><h3>트래킹 · 3D</h3><ul><li>CameraTracker (카메라 움직임 풀기)</li><li>PlanarTracker · 2D 트래커 · Stabilize</li><li>SmartVector · VectorDistort</li><li>Camera / Card / Cube / Sphere · Project3D</li><li>FBX · glTF · Alembic · .chan 카메라 가져오기</li><li>3D 뷰어 (Tab으로 2D/3D 전환)</li></ul></div>
+      <div><h3>AI (내 컴퓨터에서)</h3><ul><li>Segment: 점 찍어서 매트 따기</li><li>Depth: 깊이 맵</li><li>MatteRefine: 머리카락 경계 다듬기</li><li>자동 자막 (음성 인식)</li></ul></div>
+      <div><h3>컬러 · 필름</h3><ul><li>ACES 2.0 · OCIO 설정 · 카메라 로그</li><li>Color 페이지: 커브, 퀄리파이어, 파워 윈도우 + 트래킹</li><li>FilmMatch · GrainMatch</li><li>PhotoDevelop 필름 프로필</li><li>Look 메뉴: 효과 모음</li><li>.cube LUT 내보내기</li></ul></div>
+      <div><h3>편집</h3><ul><li>타임라인 · 트림 · 속도 조절</li><li>자막 · 타이틀 · SRT/VTT</li><li>오디오 믹서 · 오디오 효과</li><li>멀티캠 · 프록시 · 컬러 라벨 · 여러 타임라인</li><li>자동 편집: 장면 감지, 비트 맞춤, 무음 컷, 하이라이트 러프 컷</li><li>합성 샷과 링크</li></ul></div>
+      <div><h3>작업 환경</h3><ul><li>퀵 메뉴 (Q) · 최근 노드 검색</li><li>파이썬 콘솔 · .nk 스크립트 가져오기/내보내기</li><li>VRAM에 맞춘 재생 캐시 · 백그라운드 렌더</li><li>자동 저장 · 크래시 복구 · 오류 리포트</li><li>앱 안 설명서 (한국어/English)</li><li>한국어 / English 화면</li></ul></div>
+    </div>
+  </section>
+
+  <section class="specs" id="specs">
+    <h2>사양</h2>
+    <div class="grid">
+      <div class="cell"><b>이미지</b><span>32비트 플로트 처리 · EXR, 16비트 PNG/TIFF 시퀀스 · 4K 이상</span></div>
+      <div class="cell"><b>컬러</b><span>ACES 2.0 · OCIO .ocio 설정 · Rec.709 / sRGB / P3 · LUT 내보내기</span></div>
+      <div class="cell"><b>스크립트</b><span>파이썬 콘솔 · .nk 스크립트 가져오기/내보내기 · 툴셋</span></div>
+      <div class="cell"><b>안전</b><span>자동 저장 12개 기록 · 크래시 후 복구 · GPU 리셋 자동 재시작</span></div>
+      <div class="cell"><b>캐시</b><span>VRAM에 맞춘 자동 재생 캐시 · 벤치마크 내장</span></div>
+      <div class="cell"><b>렌더 코덱</b><span class="codecs">ProRes 422/4444/XQ · NotchLC · DNxHR 444/HQX/HQ · CineForm · JPEG 2000 · H.264 · H.265 10-bit · AV1 · VP9</span></div>
+    </div>
+  </section>
+
+  <section class="write" id="download">
+    <span class="node io">Write1</span>
+    <h2>무료예요. 받아서 바로 써요</h2>
+    <div class="cta">
+      <a class="btn pri" href="https://github.com/bluestar1202/lumacat/releases/latest/download/Lumacat-Setup-1.19.0.zip">Windows용 받기 · zip (199MB)</a>
+      <a class="btn" href="https://claude.ai/artifact/GzBcMZBd2Zk4PTTUNhKfWu" target="_blank" rel="noopener">브라우저에서 열기</a>
+    </div>
+    <p class="req">권장: Windows 10/11 64비트, 8GB 이상 VRAM 그래픽카드, 16GB 이상 메모리. 브라우저 버전은 Chrome 또는 Edge 최신판에서 동작해요. 일부 코덱(H.265 10-bit, AV1)은 설치 버전에서만 돼요.</p>
+  </section>
+
+  <footer>
+    <span>lumacat · built for compositors who think in nodes</span>
+    <span>무료 · © 2026 bluestar</span>
+  </footer>
+</div>
+
+</body>
+</html>
