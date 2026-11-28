@@ -1,23 +1,14 @@
-name: Publish release
+name: Remove full release
 on:
   push:
     branches: [dist]
 permissions:
   contents: write
 jobs:
-  release:
+  remove:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Join parts and check
-        run: |
-          cat parts/Lumacat-Setup-1.19.0.zip.part* > Lumacat-Setup-1.19.0.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.19.0.zip" | sha256sum -c -
-      - name: Create release
+      - name: Delete v1.19.0 release and tag
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create v1.19.0 Lumacat-Setup-1.19.0.zip \
-            --target main --title "Lumacat 1.19.0" \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 홈페이지: https://lumacatapp.com" \
-            || gh release upload v1.19.0 Lumacat-Setup-1.19.0.zip --clobber
+        run: gh release delete v1.19.0 --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
