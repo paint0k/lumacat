@@ -5,11 +5,19 @@ on:
 permissions:
   contents: write
 jobs:
-  hide:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - name: Publish v1.19.1 again
+      - uses: actions/checkout@v4
+      - name: Join parts and check
+        run: |
+          cat parts/Lumacat-Setup-1.20.0.zip.part* > Lumacat-Setup-1.20.0.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.20.0.zip" | sha256sum -c -
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: gh release edit v1.19.1 --draft=false --latest
+        run: |
+          gh release create v1.20.0 Lumacat-Setup-1.20.0.zip \
+            --target main --title "Lumacat 1.20.0" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 새 기능: Relight(노멀·포지션 패스로 다시 조명), PositionMatte, PositionToPoints, AI Inpaint(지우개), AIRetime(AI 프레임 보간), Gaussian splat(.ply/.splat) 불러오기. 무료판은 렌더와 내보내기가 1920×1080까지이고, Pro 키를 넣으면 해상도 제한이 풀립니다. 홈페이지: https://lumacatapp.com" \
+            || gh release upload v1.20.0 Lumacat-Setup-1.20.0.zip --clobber
