@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.20.3.zip.part* > Lumacat-Setup-1.20.3.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.20.3.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.20.4.zip.part* > Lumacat-Setup-1.20.4.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.20.4.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.20.3 Lumacat-Setup-1.20.3.zip \
-            --target main --title "Lumacat 1.20.3" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.20.3: Roto·RotoPaint에서 Ctrl+점 드래그로 피더 점을 따로 빼고 피더 탄젠트도 따로 조절(누크처럼). 1.20.2: Roto 노드가 누크처럼 왼쪽 툴바(선택, Bezier, B-spline, Ellipse, Rectangle)로 바뀌고 기본 출력은 알파, 커브를 닫으면 선택 툴로 전환(Roto·RotoPaint), Grade·ColorCorrect에서 channels가 rgba일 때 알파도 보정되게 수정, 색 노드 기본 채널을 rgb로 변경(예전 프로젝트는 그대로). 1.20.0 새 기능: Relight, PositionMatte, PositionToPoints, AI Inpaint, AIRetime, Gaussian splat. 무료판은 렌더와 내보내기가 1920×1080까지이고, Pro 키를 넣으면 해상도 제한이 풀립니다. 홈페이지: https://lumacatapp.com" \
-            || gh release upload v1.20.3 Lumacat-Setup-1.20.3.zip --clobber
+          gh release create v1.20.4 Lumacat-Setup-1.20.4.zip \
+            --target main --title "Lumacat 1.20.4" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.20.4: Transform에서 Ctrl+드래그로 센터 이동(이미지는 그대로), 동그라미 안 어디든 잡아서 이동. 1.20.3: Roto·RotoPaint에서 Ctrl+점 드래그로 피더 점을 따로 빼고 피더 탄젠트도 따로 조절(누크처럼). 1.20.2: Roto 노드가 누크처럼 왼쪽 툴바(선택, Bezier, B-spline, Ellipse, Rectangle)로 바뀌고 기본 출력은 알파, 커브를 닫으면 선택 툴로 전환(Roto·RotoPaint), Grade·ColorCorrect에서 channels가 rgba일 때 알파도 보정되게 수정, 색 노드 기본 채널을 rgb로 변경(예전 프로젝트는 그대로). 1.20.0 새 기능: Relight, PositionMatte, PositionToPoints, AI Inpaint, AIRetime, Gaussian splat. 무료판은 렌더와 내보내기가 1920×1080까지이고, Pro 키를 넣으면 해상도 제한이 풀립니다. 홈페이지: https://lumacatapp.com" \
+            || gh release upload v1.20.4 Lumacat-Setup-1.20.4.zip --clobber
