@@ -15,6 +15,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           for t in $(gh release list --limit 200 --json tagName -q '.[].tagName'); do
-            [ "$t" = "v1.28.0" ] && continue
+            [ "$t" = "v1.28.1" ] && continue
             gh release edit "$t" --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요." && echo "cleaned $t"
           done

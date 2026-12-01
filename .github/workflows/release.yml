@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.28.0.zip.part* > Lumacat-Setup-1.28.0.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.28.0.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.28.1.zip.part* > Lumacat-Setup-1.28.1.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.28.1.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.28.0 Lumacat-Setup-1.28.0.zip \
-            --target main --title "Lumacat 1.28.0" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.28.0: 사용자 피드백 반영. Read 노드 reload 버튼 + 파일이 바뀌면 자동으로 다시 읽기, 시퀀스 중간 빈 프레임은 검정 + 타임라인 빨간 표시, 빈 프로젝트에 처음 가져온 시퀀스로 프로젝트 프레임 범위 자동 설정, 한쪽만 연결된 Merge도 파이프에 끼워 넣기, Tracker 선택 트랙 확대 창 + remove/add jitter + smooth T/R/S, Roto/RotoPaint 영역 반전(◐), 떼어낸 노드 그래프 창을 본창과 한 묶음으로, 자동 저장본이 있어도 원본/최근 파일이 열리고 더 최신 자동 저장본이 있으면 어느 걸로 열지 물어봄. 노드 설명과 매뉴얼 문구 정리, 사용권 고지에 상표 고지 추가. Lumacat은 다른 회사와 관련이 없는 독립 프로그램이며, 언급된 제품 이름과 상표는 각 소유자의 것입니다." \
-            || gh release upload v1.28.0 Lumacat-Setup-1.28.0.zip --clobber
+          gh release create v1.28.1 Lumacat-Setup-1.28.1.zip \
+            --target main --title "Lumacat 1.28.1" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.28.1: 빈 프로젝트에 처음 가져온 소스가 프로젝트 해상도도 맞춤(길이와 함께), Transform 등 노드의 center가 프로젝트가 아니라 입력 이미지 가운데에 잡힘. 1.28.0: Read reload + 자동 다시 읽기, 빈 프레임 검정 표시, 첫 시퀀스로 프레임 범위 설정, 한쪽만 연결된 Merge 끼워 넣기, Tracker 확대 창 + jitter 모드 + 스무딩, Roto 영역 반전, 떼어낸 노드 그래프 창 묶음, 자동 저장본 때문에 원본이 안 열리던 문제 수정. Lumacat은 다른 회사와 관련이 없는 독립 프로그램이며, 언급된 제품 이름과 상표는 각 소유자의 것입니다." \
+            || gh release upload v1.28.1 Lumacat-Setup-1.28.1.zip --clobber
