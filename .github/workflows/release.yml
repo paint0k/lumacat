@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.31.4.zip.part* > Lumacat-Setup-1.31.4.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.4.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.31.5.zip.part* > Lumacat-Setup-1.31.5.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.5.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.31.4 Lumacat-Setup-1.31.4.zip \
-            --target main --title "Lumacat 1.31.4" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.4: Write 노드 양옆 ◀▶로 파일명 버전 올리기/내리기 (폴더 이름의 같은 버전도 함께). Write 노드에도 썸네일 표시, 노드 색은 밝은 노랑. 새 Roto/RotoPaint는 Bezier 도구로 시작. 1.31.4 내용 포함: 큰 블러가 훨씬 빨라짐, 루마캣 여러 개 동시 실행, 파티클 수정, Write 파일명/타입 자동 맞춤." \
-            || gh release upload v1.31.4 Lumacat-Setup-1.31.4.zip --clobber
+          gh release create v1.31.5 Lumacat-Setup-1.31.5.zip \
+            --target main --title "Lumacat 1.31.5" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.5: 타임라인 fps 칸은 재생 속도만 바꿈 (재생 중 바꿔도 캐시 유지, 프로젝트 fps는 Project Settings). Roto/RotoPaint 도구 묶음을 다시 누르면 목록이 펼쳐짐. 1.31.5 내용 포함: Write 노드 버전 화살표, 썸네일, 새 Roto는 Bezier로 시작." \
+            || gh release upload v1.31.5 Lumacat-Setup-1.31.5.zip --clobber
