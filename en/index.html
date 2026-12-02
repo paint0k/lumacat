@@ -74,6 +74,10 @@ nav a:hover, nav a:focus-visible { color: var(--ink); }
 /* sections hang off a vertical wire */
 .graph { position: relative; padding-block: 40px 20px; }
 .sec { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; padding-block: 44px; border-top: 1px solid var(--line); }
+.chat { margin: 0; background: #12151a; border: 1px solid var(--line); border-radius: 10px; padding: 20px; font: 400 14px/1.6 var(--mono); display: grid; gap: 10px; min-width: 0; }
+.chat .you { color: #fff; } .chat .you::before { content: "> "; color: var(--wire); }
+.chat .call { color: var(--node-ai); overflow-wrap: anywhere; } .chat .call::before { content: "● "; }
+.chat .say { color: var(--mute); }
 .sec.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .sec.flip .txt { order: 2; }
 .tag { display: inline-block; font: 600 12px/1 var(--mono); padding: 7px 10px; border-radius: 5px; color: #10131a; letter-spacing: .04em; }
@@ -157,7 +161,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     <h1>A <em>free</em> compositor for artists who think in nodes</h1>
     <p class="lede">32-bit float node compositing, 3D, camera tracking, AI mattes, colour and editing in one app. Install it on Windows and start working.</p>
     <div class="cta">
-      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.28.2/Lumacat-Setup-1.28.2.zip">Download for Windows · v1.28.2</a>
+      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.29.0/Lumacat-Setup-1.29.0.zip">Download for Windows · v1.29.0</a>
     </div>
     <div class="meta">Free edition · output up to HD (1280×720) · Windows 10/11 64-bit · GPU accelerated (WebGL2) · English / 한국어</div>
     <figure class="shot" style="margin:8px 0 0"><img src="../img/hero.jpg" width="1800" height="1013" alt="Lumacat Comp page: a node graph with Segment and Depth nodes on an astronaut photo"></figure>
@@ -236,6 +240,22 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       </div>
       <figure class="shot" style="margin:0"><img src="../img/edit.jpg" width="1500" height="900" alt="Edit page timeline with a subtitle track and titles" loading="lazy"></figure>
     </section>
+
+    <section class="sec" id="mcp">
+      <div class="txt">
+        <span class="tag" style="background:var(--node-ai)">CLAUDE · MCP</span>
+        <h2>Ask Claude to build the comp</h2>
+        <p>Connect Claude (Claude Code, Claude Desktop) over MCP and it operates Lumacat directly: it creates and connects nodes, sets knobs and checks the result image as it goes. Works in the free edition too.</p>
+        <ul><li>Turn it on in Help ▸ Connect Claude (MCP), paste one command</li><li>Local only (127.0.0.1), secured with a secret token</li><li>Anything Claude does can be undone with Ctrl+Z</li></ul>
+      </div>
+      <figure class="chat" aria-label="Example of Claude operating Lumacat">
+        <div class="you">Key out the green screen and comp it over sky.exr</div>
+        <div class="call">create_node IBKColour · IBKGizmo · Despill · Merge</div>
+        <div class="call">set_knobs IBKGizmo1 clip_black 0.08</div>
+        <div class="call">view_image Merge1</div>
+        <div class="say">A little green was left on the edges, so I raised Despill. Render it?</div>
+      </figure>
+    </section>
   </div>
 
   <section class="flow" id="flow">
@@ -278,7 +298,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     <h2>It's free. Download and start</h2>
     <p class="req">The free edition includes every feature. Renders and exports save at up to 1280×720. A Pro key unlocks larger sizes like 1080p, 4K and 8K.</p>
     <div class="cta">
-      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.28.2/Lumacat-Setup-1.28.2.zip">Download for Windows · v1.28.2</a>
+      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.29.0/Lumacat-Setup-1.29.0.zip">Download for Windows · v1.29.0</a>
     </div>
     <p class="req pro-offer"><b>Need 4K or higher?</b> The first 100 people get a free 5-month Pro key (valid until 31 May 2027). Email <a href="mailto:hello@lumacatapp.com?subject=Lumacat%20Pro%20key%20request">hello@lumacatapp.com</a> with your name and what you'll use it for.</p>
     <p class="req">Recommended: Windows 10/11 64-bit, a graphics card with 8GB+ VRAM, 16GB+ RAM.</p>
