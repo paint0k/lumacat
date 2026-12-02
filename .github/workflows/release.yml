@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.31.1.zip.part* > Lumacat-Setup-1.31.1.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.1.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.31.2.zip.part* > Lumacat-Setup-1.31.2.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.2.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.31.1 Lumacat-Setup-1.31.1.zip \
-            --target main --title "Lumacat 1.31.1" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.1: 노드 트리를 레이어 컴프로 변환 (노드 그래프 우클릭 → 레이어 컴프로 변환, 또는 Layer 페이지 Project 패널의 트리 → 컴프). 플레이백 캐시 개선: 화면 그림을 10비트로 담아 두 배 들어가고, GPU가 차면 PC 메모리(RAM cache)에 이어서 담고, 꽉 차도 재생 범위 안에 담긴 프레임은 지켜서 루프가 끊기지 않습니다." \
-            || gh release upload v1.31.1 Lumacat-Setup-1.31.1.zip --clobber
+          gh release create v1.31.2 Lumacat-Setup-1.31.2.zip \
+            --target main --title "Lumacat 1.31.2" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.2: 1.31.1에서 설치판이 시작 화면에서 멈추던 문제 수정. 재생 캐시 정밀도 선택 (Project Settings: 10비트 / 하프 플로트). 레이어 컴프마다 프레임 레이트(fps) 설정. New Composition 창 번역 수정. 1.31.1 내용 포함: 노드 트리를 레이어 컴프로 변환, GPU + RAM 10비트 재생 캐시." \
+            || gh release upload v1.31.2 Lumacat-Setup-1.31.2.zip --clobber
