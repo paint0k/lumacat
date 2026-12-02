@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.28.2.zip.part* > Lumacat-Setup-1.28.2.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.28.2.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.29.0.zip.part* > Lumacat-Setup-1.29.0.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.29.0.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.28.2 Lumacat-Setup-1.28.2.zip \
-            --target main --title "Lumacat 1.28.2" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.28.2: 무료판 렌더/내보내기 한계를 1280×720(720p)으로 변경 (1080p 이상은 Pro 키). 1.28.1: 첫 소스로 프로젝트 해상도 자동 설정, Transform 등 center가 입력 이미지 가운데에 잡힘. 1.28.0: Read reload, 빈 프레임 검정 표시, Tracker 확대 창 + jitter 모드, Roto 영역 반전 등 사용자 피드백 반영. Lumacat은 다른 회사와 관련이 없는 독립 프로그램이며, 언급된 제품 이름과 상표는 각 소유자의 것입니다." \
-            || gh release upload v1.28.2 Lumacat-Setup-1.28.2.zip --clobber
+          gh release create v1.29.0 Lumacat-Setup-1.29.0.zip \
+            --target main --title "Lumacat 1.29.0" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.29.0: Claude 연결(MCP) 추가. Help ▸ Claude 연결 (MCP)에서 켜면 Claude Code/Claude Desktop이 루마캣을 직접 조작합니다(무료판 포함, 이 컴퓨터 안에서만 토큰으로 연결)." \
+            || gh release upload v1.29.0 Lumacat-Setup-1.29.0.zip --clobber
