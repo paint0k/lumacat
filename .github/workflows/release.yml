@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.31.2.zip.part* > Lumacat-Setup-1.31.2.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.2.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.31.3.zip.part* > Lumacat-Setup-1.31.3.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.3.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.31.2 Lumacat-Setup-1.31.2.zip \
-            --target main --title "Lumacat 1.31.2" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.2: 1.31.1에서 설치판이 시작 화면에서 멈추던 문제 수정. 재생 캐시 정밀도 선택 (Project Settings: 10비트 / 하프 플로트). 레이어 컴프마다 프레임 레이트(fps) 설정. New Composition 창 번역 수정. 1.31.1 내용 포함: 노드 트리를 레이어 컴프로 변환, GPU + RAM 10비트 재생 캐시." \
-            || gh release upload v1.31.2 Lumacat-Setup-1.31.2.zip --clobber
+          gh release create v1.31.3 Lumacat-Setup-1.31.3.zip \
+            --target main --title "Lumacat 1.31.3" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.3: 큰 블러가 훨씬 빨라짐 (8K에서 블러 1000도 바로 반응). 루마캣 여러 개 동시 실행 (다시 실행하거나 File > New Window, 캐시는 창끼리 나눠 씀). 파티클이 안 그려지던 문제 수정. Write 노드: 파일명 확장자와 파일 타입이 서로 자동으로 맞춰짐, frame range가 global이어도 first/last 표시. 1.31.3 내용 포함: 재생 캐시 정밀도 선택, 레이어 컴프별 fps." \
+            || gh release upload v1.31.3 Lumacat-Setup-1.31.3.zip --clobber
