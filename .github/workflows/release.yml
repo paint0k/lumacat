@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.31.7.zip.part* > Lumacat-Setup-1.31.7.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.7.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.31.8.zip.part* > Lumacat-Setup-1.31.8.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.8.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.31.7 Lumacat-Setup-1.31.7.zip \
-            --target main --title "Lumacat 1.31.7" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.7: 렌더 진행 창이 바깥 클릭이나 Esc로 닫혀 사라지던 문제 수정 (자동 자막, 자동 편집, 프록시 진행 창도 같음). 1.31.6 내용 포함: DPX 프레임 읽기 수정, Write 경로 선택 창 확장자 유지." \
-            || gh release upload v1.31.7 Lumacat-Setup-1.31.7.zip --clobber
+          gh release create v1.31.8 Lumacat-Setup-1.31.8.zip \
+            --target main --title "Lumacat 1.31.8" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.8: 이미지 시퀀스 렌더(EXR, PNG, TIFF, JPG)가 훨씬 빨라짐. 압축을 여러 CPU 코어에서 동시에 하고, 그동안 GPU는 다음 프레임을 계산함 (결과 파일은 이전과 완전히 같음). 1.31.7 내용 포함: 렌더 진행 창이 바깥 클릭이나 Esc로 사라지지 않음." \
+            || gh release upload v1.31.8 Lumacat-Setup-1.31.8.zip --clobber
