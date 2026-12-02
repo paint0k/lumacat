@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.32.1.zip.part* > Lumacat-Setup-1.32.1.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.1.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.32.2.zip.part* > Lumacat-Setup-1.32.2.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.2.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.32.1 Lumacat-Setup-1.32.1.zip \
-            --target main --title "Lumacat 1.32.1" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.1: MOV(ProRes 4444 12bit 등) 영상 읽기가 훨씬 빨라짐 (클립을 이어서 디코딩하고, 16비트 그대로 GPU에서 변환). 그림 결과는 이전과 동일." \
-            || gh release upload v1.32.1 Lumacat-Setup-1.32.1.zip --clobber
+          gh release create v1.32.2 Lumacat-Setup-1.32.2.zip \
+            --target main --title "Lumacat 1.32.2" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.2: AI 노드가 앱 안 네이티브 엔진에서 실행 (Windows GPU, 안 되면 CPU 전체 코어), AI 노드 연결 시 화면 멈춤 해결, Inpaint 마스크 위치 수정 및 GPU 결과 이상 시 CPU 자동 재실행, MOV 프레임 RAM 캐시." \
+            || gh release upload v1.32.2 Lumacat-Setup-1.32.2.zip --clobber
