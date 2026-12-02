@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.31.10.zip.part* > Lumacat-Setup-1.31.10.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.31.10.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.32.0.zip.part* > Lumacat-Setup-1.32.0.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.0.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.31.10 Lumacat-Setup-1.31.10.zip \
-            --target main --title "Lumacat 1.31.10" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.31.10: 이미지 시퀀스가 여러 개인 렌더가 빨라짐 (렌더 중 다음 프레임을 미리 읽음), Inpaint 노드는 mask를 연결하기 전엔 계산하지 않음 (노드를 다는 순간 멈추던 문제), 다른 탭에서 파일을 열면 노드창이 비어 보이던 문제 수정, 멈춘 뒤 복구할 때 AI 노드는 꺼진 채로 열림, 레이어 탭 프로젝트 패널에 선택한 항목의 썸네일과 정보 표시." \
-            || gh release upload v1.31.10 Lumacat-Setup-1.31.10.zip --clobber
+          gh release create v1.32.0 Lumacat-Setup-1.32.0.zip \
+            --target main --title "Lumacat 1.32.0" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.0: 레이어 페이지에 3D 레이어, 카메라(Ctrl+Alt+Shift+C, C 카메라 도구), 라이트(Ctrl+Alt+Shift+L)와 재질 옵션, 피사계 심도, 타임 리맵(Ctrl+Alt+T)과 프레임 고정, 레이어/컴프 마커, EE 표현식 보기 추가. Inpaint 계산이 별도 스레드에서 돌아 앱이 멈추지 않음. 큰 부하로 재시작돼도 떼어낸 노드 그래프 창이 빈 창으로 남지 않음. GPU가 초기화되면 검은 프레임을 저장하지 않고 렌더를 멈춤." \
+            || gh release upload v1.32.0 Lumacat-Setup-1.32.0.zip --clobber
