@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Lumacat: a free node-based compositor. Compositing, 3D, camera tracking, AI mattes, colour and editing.">
+<meta name="description" content="Lumacat: a free node-based compositor. Node and layer compositing, 3D, camera tracking, AI mattes, colour and editing.">
 <meta property="og:title" content="Lumacat Compositor">
 <meta property="og:description" content="A free compositor for artists who think in nodes">
 <meta property="og:image" content="https://lumacatapp.com/img/hero.jpg">
@@ -102,7 +102,7 @@ nav a:hover, nav a:focus-visible { color: var(--ink); }
 .flow, .all { border-top: 1px solid var(--line); padding-block: 48px; }
 .flow h2, .all h2 { font: 800 clamp(26px, 3.4vw, 38px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
 .flow-lede { color: var(--mute); max-width: 56ch; margin: 0 0 26px; }
-.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 16px; }
 .key { display: grid; gap: 8px; align-content: start; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .key b { font-size: 17px; }
 .key span { color: var(--mute); font-size: 14px; }
@@ -159,9 +159,9 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       <span class="node io">Read1</span><span class="wire"></span><span class="node ai">Segment1</span><span class="wire"></span><span class="node fx">FilmMatch1</span><span class="wire"></span><span class="node d3">ScanlineRender1</span><span class="wire"></span><span class="node io">Write1</span>
     </div>
     <h1>A <em>free</em> compositor for artists who think in nodes</h1>
-    <p class="lede">32-bit float node compositing, 3D, camera tracking, AI mattes, colour and editing in one app. Install it on Windows and start working.</p>
+    <p class="lede">32-bit float node compositing plus layer-based compositing, 3D, camera tracking, AI mattes, colour and editing in one app. Install it on Windows and start working.</p>
     <div class="cta">
-      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.31.0/Lumacat-Setup-1.31.0.zip">Download for Windows · v1.31.0</a>
+      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.31.1/Lumacat-Setup-1.31.1.zip">Download for Windows · v1.31.1</a>
     </div>
     <div class="meta">Free edition · output up to HD (1280×720) · Windows 10/11 64-bit · GPU accelerated (WebGL2) · English / 한국어</div>
     <figure class="shot" style="margin:8px 0 0"><img src="../img/hero.jpg" width="1800" height="1013" alt="Lumacat Comp page: a node graph with Segment and Depth nodes on an astronaut photo"></figure>
@@ -171,14 +171,16 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     <h2>Nodes you won't find in other compositors</h2>
     <p class="flow-lede">Tools that even expensive compositors sell as extra plug-ins, or don't have at all, are built in. All free.</p>
     <div class="edge-grid">
+      <article class="nc"><span class="node io">Layer page</span><p>Composite by stacking layers instead of nodes: layer timeline, masks, track mattes, blend modes and parenting. It stays live-linked to the node tree.</p></article>
+      <article class="nc"><span class="node io">Tree → layers</span><p>Unfold a node tree you already built into a layer comp with one right-click. Merges become layers, Transforms become layer transforms with their keys, and effects come along.</p></article>
       <article class="nc"><span class="node fx">FilmMatch</span><p>Give it one still from a film you love. It matches reds, skin, sky and greens hue by hue, and carries over the tone and halation. CG that looks like film.</p></article>
       <article class="nc"><span class="node fx">GrainMatch</span><p>Measures grain size, strength per brightness and colour per channel from a reference, then makes fresh grain every frame. Plate grain matching, automated.</p></article>
       <article class="nc"><span class="node d3">Relight</span><p>With normal and position passes, add new lights in comp without re-rendering. Point, spot, directional and HDRI environment light, with shadows.</p></article>
       <article class="nc"><span class="node ai">Inpaint</span><p>Paint a mask over wires, rigs, signs or people and the AI fills the area from its surroundings. Runs on your own computer.</p></article>
       <article class="nc"><span class="node ai">AIRetime</span><p>AI builds the in-between frames, so slow motion looks far more natural. Original quality, HDR and alpha kept.</p></article>
-      <article class="nc"><span class="node fx">ParticleSystem</span><p>Particular-style particles in one node. Image and 3D object emitters, turbulence, floor bounce, aux trails, motion blur and DOF, plus snow, sparks and smoke presets.</p></article>
-      <article class="nc"><span class="node fx">FX pack</span><p>14 Sapphire-style GPU effects: light leaks, glitch, VHS, heat haze, lens drops, ripples, kaleidoscope, film damage, cartoon and halftone.</p></article>
-      <article class="nc"><span class="node d3">GaussianSplat</span><p>Bring Gaussian splats (.ply, .splat) from phone scans, Postshot or Polycam into the 3D scene and render them through a camera.</p></article>
+      <article class="nc"><span class="node fx">ParticleSystem</span><p>Particles in one node. Image and 3D object emitters, turbulence, floor bounce, aux trails, motion blur and DOF, plus snow, sparks and smoke presets.</p></article>
+      <article class="nc"><span class="node fx">FX pack</span><p>14 GPU effects: light leaks, glitch, VHS, heat haze, lens drops, ripples, kaleidoscope, film damage, cartoon and halftone.</p></article>
+      <article class="nc"><span class="node d3">GaussianSplat</span><p>Bring Gaussian splats (.ply, .splat) from phone scans and scanning apps into the 3D scene and render them through a camera.</p></article>
       <article class="nc"><span class="node ai">Segment</span><p>Click a few points and get a matte for people and objects. Hours of roto in minutes. Runs on your own computer.</p></article>
       <article class="nc"><span class="node ai">Depth</span><p>Makes a depth map from a single shot, ready for defocus, fog and relighting.</p></article>
       <article class="nc"><span class="node ai">MatteRefine</span><p>Refines rough edges like hair and fur against the original image.</p></article>
@@ -213,7 +215,17 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       <figure class="shot" style="margin:0"><img src="../img/particles.jpg" width="1800" height="1080" alt="A particle cloud made with the ParticleEmitter node" loading="lazy"></figure>
     </section>
 
-    <section class="sec" id="film">
+    <section class="sec" id="layer">
+      <div class="txt">
+        <span class="tag" style="background:var(--node-io)">LAYER · NODE</span>
+        <h2>Nodes and layers, both</h2>
+        <p>On the Layer page (Shift+7) you stack layers and trim them on a timeline. A layer comp is really a node tree, so open it on the Comp page and you see the nodes, and anything you change there shows up in the layers right away.</p>
+        <ul><li>Masks · track mattes (alpha/luma) · blend modes · parenting · adjustment layers</li><li>Node tree → layer comp (same pixels)</li><li>Precompose · motion blur · keyframes</li></ul>
+      </div>
+      <figure class="shot" style="margin:0"><img src="../img/layer.jpg" width="1800" height="1080" alt="Layer page: layer timeline, viewer and the project panel listing comps and footage" loading="lazy"></figure>
+    </section>
+
+    <section class="sec flip" id="film">
       <div class="txt">
         <span class="tag" style="background:var(--amber)">COLOR · FILM</span>
         <h2>Match a film look from one reference still</h2>
@@ -231,7 +243,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       </figure>
     </section>
 
-    <section class="sec flip" id="edit">
+    <section class="sec" id="edit">
       <div class="txt">
         <span class="tag" style="background:var(--node-io)">EDIT · DELIVER</span>
         <h2>Edit, subtitle and deliver</h2>
@@ -241,7 +253,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       <figure class="shot" style="margin:0"><img src="../img/edit.jpg" width="1500" height="900" alt="Edit page timeline with a subtitle track and titles" loading="lazy"></figure>
     </section>
 
-    <section class="sec" id="mcp">
+    <section class="sec flip" id="mcp">
       <div class="txt">
         <span class="tag" style="background:var(--node-ai)">CLAUDE · MCP</span>
         <h2>Ask Claude to build the comp</h2>
@@ -264,6 +276,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     <div class="keys">
       <div class="key"><span class="kk"><kbd>Q</kbd></span><b>Quick menu</b><span>Your favourite nodes and menu items, right at the mouse. Right-click any node or menu item to add or remove it.</span></div>
       <div class="key"><span class="kk"><kbd>Tab</kbd></span><b>Node search</b><span>Find any node with a few letters. Empty, it shows your 3 most recent nodes and the quick menu.</span></div>
+      <div class="key"><span class="kk"><kbd>Shift</kbd><kbd>7</kbd></span><b>Layer page</b><span>Straight to layer-based compositing. Right-click a node tree to unfold it into a layer comp.</span></div>
       <div class="key"><span class="kk"><kbd>Shift</kbd><kbd>6</kbd></span><b>Color page</b><span>Jump from the node graph to grading. Stills, wipes and grade copy included.</span></div>
       <div class="key"><span class="kk"><kbd>F</kbd><kbd>Space</kbd></span><b>A familiar viewer</b><span>Fit, maximise the panel, connect viewers with 1/2. Keyframes default to Linear.</span></div>
     </div>
@@ -277,7 +290,8 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       <div><h3>AI (on your computer)</h3><ul><li>Segment: click-to-matte</li><li>Depth: depth maps</li><li>MatteRefine: hair-edge refinement</li><li>Auto subtitles (speech recognition)</li></ul></div>
       <div><h3>Colour · film</h3><ul><li>ACES 2.0 · OCIO configs · camera logs</li><li>Color page: curves, qualifier, power windows + tracking</li><li>FilmMatch · GrainMatch</li><li>PhotoDevelop film profiles</li><li>Look menu: effects collection</li><li>.cube LUT export</li></ul></div>
       <div><h3>Editing</h3><ul><li>Timeline · trim · speed changes</li><li>Subtitles · titles · SRT/VTT</li><li>Audio mixer · audio effects</li><li>Multicam · proxies · colour labels · multiple timelines</li><li>Auto edit: scene detection, beat sync, silence cuts, highlight rough cut</li><li>Live links to comp shots</li></ul></div>
-      <div><h3>Workflow</h3><ul><li>Layer page: layer timeline · masks · track mattes (live-linked to the node tree)</li><li>Localization: network sources copied to a local cache</li><li>Quick menu (Q) · recent-node search</li><li>Python console · .nk import/export</li><li>After Effects comp import · send to After Effects</li><li>Playback cache sized to your VRAM · background rendering</li><li>Autosave · crash recovery · error reports</li><li>Built-in manual (English/Korean)</li><li>English / Korean interface</li></ul></div>
+      <div><h3>Layer compositing</h3><ul><li>Layer page (Shift+7): layer timeline</li><li>Masks · track mattes · blend modes</li><li>Parenting · adjustment layers · precompose</li><li>Live-linked to the node tree</li><li>Node tree → layer comp</li><li>Solid · text · shape · null layers</li></ul></div>
+      <div><h3>Workflow</h3><ul><li>Localization: network sources copied to a local cache</li><li>Quick menu (Q) · recent-node search</li><li>Python console · .nk import/export</li><li>After Effects comp import · send to After Effects</li><li>Playback cache (GPU + RAM, 10-bit) · background rendering</li><li>Autosave · crash recovery · error reports</li><li>Built-in manual (English/Korean)</li><li>English / Korean interface</li></ul></div>
     </div>
   </section>
 
@@ -288,7 +302,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
       <div class="cell"><b>Colour</b><span>ACES 2.0 · OCIO .ocio configs · Rec.709 / sRGB / P3 · LUT export</span></div>
       <div class="cell"><b>Scripting</b><span>Python console · .nk import/export · toolsets</span></div>
       <div class="cell"><b>Safety</b><span>12 autosave versions · crash recovery · automatic restart after GPU reset</span></div>
-      <div class="cell"><b>Cache</b><span>Automatic playback cache sized to your VRAM · built-in benchmark</span></div>
+      <div class="cell"><b>Cache</b><span>Two-tier GPU + RAM playback cache (10-bit) · local copies of network sources · built-in benchmark</span></div>
       <div class="cell"><b>Render codecs</b><span class="codecs">ProRes 422/4444/XQ · NotchLC · DNxHR 444/HQX/HQ · CineForm · JPEG 2000 · H.264 · H.265 10-bit · AV1 · VP9</span></div>
     </div>
   </section>
@@ -298,7 +312,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     <h2>It's free. Download and start</h2>
     <p class="req">The free edition includes every feature. Renders and exports save at up to 1280×720. A Pro key unlocks larger sizes like 1080p, 4K and 8K.</p>
     <div class="cta">
-      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.31.0/Lumacat-Setup-1.31.0.zip">Download for Windows · v1.31.0</a>
+      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v1.31.1/Lumacat-Setup-1.31.1.zip">Download for Windows · v1.31.1</a>
     </div>
     <p class="req pro-offer"><b>Need 4K or higher?</b> The first 100 people get a free 5-month Pro key (valid until 31 May 2027). Email <a href="mailto:hello@lumacatapp.com?subject=Lumacat%20Pro%20key%20request">hello@lumacatapp.com</a> with your name and what you'll use it for.</p>
     <p class="req">Recommended: Windows 10/11 64-bit, a graphics card with 8GB+ VRAM, 16GB+ RAM.</p>
