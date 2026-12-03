@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.32.12.zip.part* > Lumacat-Setup-1.32.12.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.12.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.32.13.zip.part* > Lumacat-Setup-1.32.13.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.13.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.32.12 Lumacat-Setup-1.32.12.zip \
-            --target main --title "Lumacat 1.32.12" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.12: 루마캣 창을 두 개 열면 노드 그래프가 먹통이 되던 문제 수정 (창마다 떼어낸 패널을 따로 가짐), 화면에 안 뜬 패널은 자동으로 메인 창에 붙임, 트랙 흔들림 평균/RMS 표시, Roto/RotoPaint에 입력이 없을 때 포맷 밖에 그린 모양도 마스크로 나오게 (clip to: format 제외). 1.32.11: 빈 스크립트로 기존 파일을 덮어쓰지 않게 막기, Claude 연결이 처음 연결한 창에 고정, Roto/RotoPaint에 clip to 메뉴, 파이썬으로 키를 대량으로 넣어도 멈추지 않게 + 키 한 번에 넣기 (setKeys / set_keys). 1.32.9: PlanarTracker 정밀 보정." \
-            || gh release upload v1.32.12 Lumacat-Setup-1.32.12.zip --clobber
+          gh release create v1.32.13 Lumacat-Setup-1.32.13.zip \
+            --target main --title "Lumacat 1.32.13" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.13: 숫자키 1·2는 마우스가 노드 그래프 안에 있을 때만 선택한 노드를 뷰어에 연결하고, 다른 곳에서는 뷰어 입력만 전환. 1.32.12: 루마캣 창을 두 개 열면 노드 그래프가 먹통이 되던 문제 수정 (창마다 떼어낸 패널을 따로 가짐), 화면에 안 뜬 패널은 자동으로 메인 창에 붙임, 트랙 흔들림 평균/RMS 표시, Roto/RotoPaint에 입력이 없을 때 포맷 밖에 그린 모양도 마스크로 나오게 (clip to: format 제외). 1.32.11: 빈 스크립트로 기존 파일을 덮어쓰지 않게 막기, Claude 연결이 처음 연결한 창에 고정, Roto/RotoPaint에 clip to 메뉴, 파이썬으로 키를 대량으로 넣어도 멈추지 않게 + 키 한 번에 넣기 (setKeys / set_keys). 1.32.9: PlanarTracker 정밀 보정." \
+            || gh release upload v1.32.13 Lumacat-Setup-1.32.13.zip --clobber
