@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.32.7.zip.part* > Lumacat-Setup-1.32.7.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.7.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.32.8.zip.part* > Lumacat-Setup-1.32.8.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.8.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.32.7 Lumacat-Setup-1.32.7.zip \
-            --target main --title "Lumacat 1.32.7" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.7: Claude 연결(MCP) 개선 (스크립트 저장/열기 안전장치, Read 바로 읽기, 응답 요약, 트래킹 도구, 트래킹 중 편집 보호와 자동 저장, CornerPin from 모서리), 복구 기능이 방금 연 스크립트를 덮어쓰던 문제 수정." \
-            || gh release upload v1.32.7 Lumacat-Setup-1.32.7.zip --clobber
+          gh release create v1.32.8 Lumacat-Setup-1.32.8.zip \
+            --target main --title "Lumacat 1.32.8" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.8: 키를 넣은 Switch 렌더 실패 수정, 정수 값 키가 키 프레임에서 바로 바뀌도록, 한 프레임 렌더도 파일 이름에 프레임 번호 유지, Claude 연결(MCP) 렌더 실패 시 실제 에러 표시." \
+            || gh release upload v1.32.8 Lumacat-Setup-1.32.8.zip --clobber
