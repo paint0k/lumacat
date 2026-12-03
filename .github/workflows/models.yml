@@ -15,7 +15,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          cat models/lama-fp32.onnx.part* > lama-fp32.onnx
-          echo "$(cat models/lama-fp32.sha256)  lama-fp32.onnx" | sha256sum -c -
-          gh release view models-1 >/dev/null 2>&1 || gh release create models-1 --target main --title "Lumacat AI models" --notes "Optional AI model files that Lumacat downloads by itself when needed (LaMa inpainting, Apache-2.0, float32 copy for the GPU)." --latest=false
-          gh release upload models-1 lama-fp32.onnx --clobber
+          cat models/lama-gpu.onnx.part* > lama-gpu.onnx
+          echo "$(cat models/lama-gpu.sha256)  lama-gpu.onnx" | sha256sum -c -
+          gh release view models-1 >/dev/null 2>&1 || gh release create models-1 --target main --title "Lumacat AI models" --notes "Optional AI model files that Lumacat downloads by itself when needed (LaMa inpainting, Apache-2.0, float32 copies for the GPU)." --latest=false
+          gh release upload models-1 lama-gpu.onnx --clobber
