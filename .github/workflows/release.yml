@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-1.32.16.zip.part* > Lumacat-Setup-1.32.16.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.16.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-1.32.17.zip.part* > Lumacat-Setup-1.32.17.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-1.32.17.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.32.16 Lumacat-Setup-1.32.16.zip \
-            --target main --title "Lumacat 1.32.16" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.16: 줌 아웃한 상태로 동영상을 재생하면 노드 전체를 재생 크기(1/2, 1/4)로 처리해서 더 빨라짐 (멈추면 원래 크기), 오래 켜두면 재생 캐시가 꽉 찬 걸로 잘못 세서 저장을 멈추던 문제 수정. 1.32.15: 4:4:4 / RGB 고비트 MOV(ProRes 4444 등) 재생이 빨라짐 (재생 중에는 10비트로 묶어서 GPU에 올림, 멈추면 원래 화질). 1.32.14: 숫자키 1·2는 마우스가 노드 위에 있을 때만 그 노드를 뷰어에 연결하고, 노드 밖(노드 그래프 빈 곳, 뷰어 등)에서는 뷰어 입력만 전환. 1.32.12: 루마캣 창을 두 개 열면 노드 그래프가 먹통이 되던 문제 수정 (창마다 떼어낸 패널을 따로 가짐), 화면에 안 뜬 패널은 자동으로 메인 창에 붙임, 트랙 흔들림 평균/RMS 표시, Roto/RotoPaint에 입력이 없을 때 포맷 밖에 그린 모양도 마스크로 나오게 (clip to: format 제외). 1.32.11: 빈 스크립트로 기존 파일을 덮어쓰지 않게 막기, Claude 연결이 처음 연결한 창에 고정, Roto/RotoPaint에 clip to 메뉴, 파이썬으로 키를 대량으로 넣어도 멈추지 않게 + 키 한 번에 넣기 (setKeys / set_keys). 1.32.9: PlanarTracker 정밀 보정." \
-            || gh release upload v1.32.16 Lumacat-Setup-1.32.16.zip --clobber
+          gh release create v1.32.17 Lumacat-Setup-1.32.17.zip \
+            --target main --title "Lumacat 1.32.17" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 1.32.17: 타임라인을 드래그할 때도 재생처럼 작은 크기로 빠르게 보여주고 손을 떼면 원래 화질로 (밀린 프레임은 건너뛰고 마우스 위치 프레임만). 1.32.16: 줌 아웃한 상태로 동영상을 재생하면 노드 전체를 재생 크기(1/2, 1/4)로 처리해서 더 빨라짐 (멈추면 원래 크기), 오래 켜두면 재생 캐시가 꽉 찬 걸로 잘못 세서 저장을 멈추던 문제 수정. 1.32.15: 4:4:4 / RGB 고비트 MOV(ProRes 4444 등) 재생이 빨라짐 (재생 중에는 10비트로 묶어서 GPU에 올림, 멈추면 원래 화질). 1.32.14: 숫자키 1·2는 마우스가 노드 위에 있을 때만 그 노드를 뷰어에 연결하고, 노드 밖(노드 그래프 빈 곳, 뷰어 등)에서는 뷰어 입력만 전환. 1.32.12: 루마캣 창을 두 개 열면 노드 그래프가 먹통이 되던 문제 수정 (창마다 떼어낸 패널을 따로 가짐), 화면에 안 뜬 패널은 자동으로 메인 창에 붙임, 트랙 흔들림 평균/RMS 표시, Roto/RotoPaint에 입력이 없을 때 포맷 밖에 그린 모양도 마스크로 나오게 (clip to: format 제외). 1.32.11: 빈 스크립트로 기존 파일을 덮어쓰지 않게 막기, Claude 연결이 처음 연결한 창에 고정, Roto/RotoPaint에 clip to 메뉴, 파이썬으로 키를 대량으로 넣어도 멈추지 않게 + 키 한 번에 넣기 (setKeys / set_keys). 1.32.9: PlanarTracker 정밀 보정." \
+            || gh release upload v1.32.17 Lumacat-Setup-1.32.17.zip --clobber
