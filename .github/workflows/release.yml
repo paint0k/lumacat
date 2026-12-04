@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.3.1.zip.part* > Lumacat-Setup-2.3.1.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.3.1.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.4.0.zip.part* > Lumacat-Setup-2.4.0.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.4.0.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.3.1 Lumacat-Setup-2.3.1.zip \
-            --target main --title "Lumacat 2.3.1" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.3.1: 노드를 다른 노드(예: Read) 아래쪽에 끌어다 살짝 겹치면 주황 테두리가 뜨고, 놓으면 바로 연결돼 아래로 정렬됩니다. 모든 노드에 은은한 물방울 유리 반사(선택하면 더 강하게). 스마트 정렬선을 거의 보이지 않는 회색으로. 파일 브라우저 창을 모서리·가장자리 어디서든 크기 조절하고 제목줄로 옮길 수 있으며 크기와 위치를 기억합니다(제목 더블클릭 = 기본 크기). 노드그래프 오른쪽 패널을 블렌더 N패널처럼: 이름 있는 세로 탭이 고정되고 패널은 왼쪽으로 열림. Claude 자동 연결이 새 Windows Claude 앱 설정 위치도 찾음. / EN: Drag a node just under another node (e.g. a Read), overlapping a little: an orange outline shows and dropping connects it and tucks it underneath. Soft glass droplet on every node, stronger when selected. Smart guides are now a barely-visible grey. File browser resizes from any edge or corner, moves by its title bar and remembers its size and position. Node graph side panel works like Blender's N-panel: fixed named vertical tabs, the panel opens to their left. Auto-connect to Claude now finds the config of newer Windows Claude app installs." \
-            || gh release upload v2.3.1 Lumacat-Setup-2.3.1.zip --clobber
+          gh release create v2.4.0 Lumacat-Setup-2.4.0.zip \
+            --target main --title "Lumacat 2.4.0" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.4.0: 소스 브라우저 — 속성창 왼쪽 세로 탭(Properties / Browser)에서 폴더를 썸네일로 둘러보고, 마우스를 올리면 시퀀스와 영상이 재생되며, 더블클릭하거나 노드그래프로 끌어다 놓으면 Read 노드가 생깁니다. 이미 쓰는 소스는 점으로 표시, 이 프로젝트 폴더 바로가기, 브라우저 전용 즐겨찾기. 노드를 마스크 입력이 있는 노드 오른쪽에 갖다 대면 마스크로 연결. 노드 물방울 반사를 더 또렷하게(선택하면 더 강하게), 속성창 노드 이름에도 물방울. 세로 탭 글꼴을 더 잘 읽히게. 파일 열기 창의 즐겨찾기/드라이브 칸 폭 조절. / EN: Source Browser: vertical tabs on the left of Properties (Properties / Browser) to browse folders as thumbnails; hovering plays sequences and movies; double-click or drag into the node graph to make a Read node. Sources already in use are marked, with shortcuts to this project's folders and the browser's own favourites. Drag a node against the right side of a node with a mask input to connect it as the mask. Stronger glass droplet on nodes (even stronger when selected), also on the node name in Properties. More readable vertical tab labels. Resizable favourites/drives column in the file-open window." \
+            || gh release upload v2.4.0 Lumacat-Setup-2.4.0.zip --clobber
