@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.2.0.zip.part* > Lumacat-Setup-2.2.0.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.2.0.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.3.0.zip.part* > Lumacat-Setup-2.3.0.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.3.0.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.2.0 Lumacat-Setup-2.2.0.zip \
-            --target main --title "Lumacat 2.2.0" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.2.0: 렌더 패스 브라우저 — Read 노드 속성에서 EXR의 모든 렌더 패스를 썸네일로 보고, 클릭하면 뷰어에 표시, 더블클릭하면 Shuffle 노드를 만듭니다. 뷰티 다시 조립 버튼으로 라이트 패스를 자동으로 합쳐 원본 뷰티와 비교합니다. 노드 그래프 스마트 가이드 — 노드를 끌면 다른 노드와 정렬선, 같은 간격 표시가 나오고 자동으로 맞춰집니다(Shift를 누르면 끔). 속성창 접기 탭이 패널 경계선에 정확히 맞도록 수정했습니다." \
-            || gh release upload v2.2.0 Lumacat-Setup-2.2.0.zip --clobber
+          gh release create v2.3.0 Lumacat-Setup-2.3.0.zip \
+            --target main --title "Lumacat 2.3.0" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.3.0: 인테그레이트(Integrate) 노드 — CG 렌더와 실사 플레이트를 연결하면 플레이트의 블랙 레벨, 흐림(디포커스), 렌즈 색수차, 렌즈 왜곡, 비네팅, 그레인을 측정해서 CG에 똑같이 입히고 플레이트 위에 합성합니다. CG에 알파가 있으면 CG가 놓인 자리 주변의 흐림을 재고, '측정값 → 수동' 버튼으로 값을 옮겨 직접 조절할 수 있습니다(Merge 메뉴, FX ▸ Lens & Camera). 컴프 챗(Comp Chat) — 노드그래프 오른쪽 파란 탭에서 Claude에게 말로 요청하면(예: 하늘 따뜻하게, 그레인 얹어줘) 노드를 만들고 연결하고 값을 바꾼 뒤 결과를 직접 보고 확인합니다. 요청 하나를 통째로 되돌릴 수 있고, 렌더·저장·코드 실행은 먼저 허용을 묻습니다. Anthropic API 키를 넣으면 앱 안에서 바로 동작하고, 키가 없으면 Claude 데스크톱 앱으로 넘겨 MCP로 같은 작업을 합니다." \
+            || gh release upload v2.3.0 Lumacat-Setup-2.3.0.zip --clobber
