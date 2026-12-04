@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.1.3.zip.part* > Lumacat-Setup-2.1.3.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.1.3.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.1.4.zip.part* > Lumacat-Setup-2.1.4.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.1.4.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.1.3 Lumacat-Setup-2.1.3.zip \
-            --target main --title "Lumacat 2.1.3" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.1.3: Roto/RotoPaint 안에서 바로 플래너 트래킹이 됩니다. 셰이프(또는 레이어)를 고르면 뷰어 위에 트래킹 도구막대가 뜨고, ◀◀ ◀ ▶ ▶▶로 앞뒤 추적, 기준 프레임 옮기기, 키프레임으로 굽기를 노드 그래프에 노드를 추가하지 않고 할 수 있습니다. 노드 연산 하이라이트가 빠른 GPU 노드에서도 보이도록 고쳤습니다(재생·렌더 중). 렌더 진행창의 진행바가 오른쪽이 잘려 실제보다 많이 진행된 것처럼 보이던 문제를 고쳤습니다. 큰 범위 숫자칸(K 단위)에서 Ctrl 드래그가 1000씩 움직이던 것을 1씩(Shift 함께 0.1씩) 움직이도록 바꿨습니다. N-패널 폭 조절 중 세로 탭과 패널 사이가 벌어지던 문제를 고쳤고, 세로 탭으로 연 프로젝트 세팅에도 제목이 붙습니다." \
-            || gh release upload v2.1.3 Lumacat-Setup-2.1.3.zip --clobber
+          gh release create v2.1.4 Lumacat-Setup-2.1.4.zip \
+            --target main --title "Lumacat 2.1.4" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.1.4: 트래킹 버튼을 컴포지터 표준 배치로 바꿨습니다: ◀ 끝까지 뒤로, |◀ 한 프레임 뒤로, ■ 정지(가운데), ▶| 한 프레임 앞으로, ▶ 끝까지 앞으로 (Roto/RotoPaint, PlanarTracker, Tracker, AI 세그먼트, 컬러 트래킹). PlanarTracker 추적 버튼이 한 줄로 정리됐습니다. Roto 플래너 도구막대에 null 글자가 보이던 문제와 영어 화면에서 버튼 이름이 반쯤만 번역되던 문제를 고쳤습니다." \
+            || gh release upload v2.1.4 Lumacat-Setup-2.1.4.zip --clobber
