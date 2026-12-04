@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.1.1.zip.part* > Lumacat-Setup-2.1.1.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.1.1.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.1.2.zip.part* > Lumacat-Setup-2.1.2.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.1.2.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.1.1 Lumacat-Setup-2.1.1.zip \
-            --target main --title "Lumacat 2.1.1" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.1.1: 로토와 로토페인트에 플래너 트래킹을 넣었습니다 — 셰이프를 그리고 '플래너 트래커 만들어 연결'을 누르면 추적할 평면(벽·간판·화면)에 맞춰진 트래커가 생기고, 뷰어에서 네 모서리로 추적한 다음 '선택한 셰이프에 트랙 적용'을 누르면 점들이 그 평면의 원근을 따라 함께 움직입니다. 기본 모양은 기준 프레임에서 그대로 수정할 수 있습니다. 노드 그래프에서 연산 중인 노드와 그 연결선이 (원래 녹색에서 더 밝게) 빛나고, 렌더할 때 노드별 처리 시간(ms)이 표시됩니다. 노드 그래프 오른쪽의 세로 탭이 패널 가장자리를 제대로 따라오고 프로젝트 세팅 탭도 전환되며, 속성 패널(N-패널)에서 숫자 입력과 Ctrl+Shift 드래그가 안 되던 문제를 고쳤습니다. FrameRange 노드의 숫자 입력과 드래그(1000 단위로 튀던 것)를 고쳤고, 뷰어 쪽 속성 접기 탭을 노드 그래프 탭과 같은 모양으로 통일했습니다. 타임라인에서 읽어둔(캐시된) 프레임 표시가 재생을 멈추면 사라지던 문제를 고쳤습니다. 노드 그래프에서 스페이스바로 전체 화면을 켭니다(검색 단축키는 Tab 그대로)." \
-            || gh release upload v2.1.1 Lumacat-Setup-2.1.1.zip --clobber
+          gh release create v2.1.2 Lumacat-Setup-2.1.2.zip \
+            --target main --title "Lumacat 2.1.2" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.1.2 (긴급 수정): 속성창과 N-패널에서 ColorCorrect 등 슬라이더가 있는 숫자칸을 클릭해도 숫자 입력이 안 되던 문제를 고쳤습니다(2.0.7부터). Write 노드를 처음 만들 때 포스트 스탬프(썸네일)가 꺼져 있는데도 보이던 문제를 고쳤습니다. 렌더 진행창이 화면 전체를 덮지 않고 구석에 떠 있는 작은 창으로 바뀌어, 제목줄을 드래그해 옮길 수 있고 렌더 중에도 노드 그래프의 연산 하이라이트가 보입니다. 연산 하이라이트가 재생 중에도 표시됩니다. N-패널 폭을 드래그로 조절할 때 세로 탭이 함께 따라옵니다." \
+            || gh release upload v2.1.2 Lumacat-Setup-2.1.2.zip --clobber
