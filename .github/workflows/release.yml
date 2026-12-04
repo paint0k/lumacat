@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.3.0.zip.part* > Lumacat-Setup-2.3.0.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.3.0.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.3.1.zip.part* > Lumacat-Setup-2.3.1.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.3.1.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.3.0 Lumacat-Setup-2.3.0.zip \
-            --target main --title "Lumacat 2.3.0" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.3.0: 인테그레이트(Integrate) 노드 — CG 렌더와 실사 플레이트를 연결하면 플레이트의 블랙 레벨, 흐림(디포커스), 렌즈 색수차, 렌즈 왜곡, 비네팅, 그레인을 측정해서 CG에 똑같이 입히고 플레이트 위에 합성합니다. CG에 알파가 있으면 CG가 놓인 자리 주변의 흐림을 재고, '측정값 → 수동' 버튼으로 값을 옮겨 직접 조절할 수 있습니다(Merge 메뉴, FX ▸ Lens & Camera). 컴프 챗(Comp Chat) — 노드그래프 오른쪽 파란 탭에서 Claude에게 말로 요청하면(예: 하늘 따뜻하게, 그레인 얹어줘) 노드를 만들고 연결하고 값을 바꾼 뒤 결과를 직접 보고 확인합니다. 요청 하나를 통째로 되돌릴 수 있고, 렌더·저장·코드 실행은 먼저 허용을 묻습니다. Anthropic API 키를 넣으면 앱 안에서 바로 동작하고, 키가 없으면 Claude 데스크톱 앱으로 넘겨 MCP로 같은 작업을 합니다." \
-            || gh release upload v2.3.0 Lumacat-Setup-2.3.0.zip --clobber
+          gh release create v2.3.1 Lumacat-Setup-2.3.1.zip \
+            --target main --title "Lumacat 2.3.1" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.3.1: 노드를 다른 노드(예: Read) 아래쪽에 끌어다 살짝 겹치면 주황 테두리가 뜨고, 놓으면 바로 연결돼 아래로 정렬됩니다. 모든 노드에 은은한 물방울 유리 반사(선택하면 더 강하게). 스마트 정렬선을 거의 보이지 않는 회색으로. 파일 브라우저 창을 모서리·가장자리 어디서든 크기 조절하고 제목줄로 옮길 수 있으며 크기와 위치를 기억합니다(제목 더블클릭 = 기본 크기). 노드그래프 오른쪽 패널을 블렌더 N패널처럼: 이름 있는 세로 탭이 고정되고 패널은 왼쪽으로 열림. Claude 자동 연결이 새 Windows Claude 앱 설정 위치도 찾음. / EN: Drag a node just under another node (e.g. a Read), overlapping a little: an orange outline shows and dropping connects it and tucks it underneath. Soft glass droplet on every node, stronger when selected. Smart guides are now a barely-visible grey. File browser resizes from any edge or corner, moves by its title bar and remembers its size and position. Node graph side panel works like Blender's N-panel: fixed named vertical tabs, the panel opens to their left. Auto-connect to Claude now finds the config of newer Windows Claude app installs." \
+            || gh release upload v2.3.1 Lumacat-Setup-2.3.1.zip --clobber
