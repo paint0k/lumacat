@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.4.2.zip.part* > Lumacat-Setup-2.4.2.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.4.2.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.5.0.zip.part* > Lumacat-Setup-2.5.0.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.5.0.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.4.2 Lumacat-Setup-2.4.2.zip \
-            --target main --title "Lumacat 2.4.2" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.4.2: 컴프 챗 새 대화(+)를 눌러도 지난 대화가 ⏱ 목록에 보관되어 다시 열 수 있습니다. 채팅 글자를 기본 15% 크게, Ctrl+휠 또는 ⚙의 A−/A+로 조절. 채팅 패널을 노드그래프 거의 전체 폭까지 넓힐 수 있습니다. / EN: Comp Chat New chat (+) keeps the previous chat under ⏱ so you can reopen it. Chat text 15% larger by default, adjustable with Ctrl+wheel or A−/A+ in ⚙. The chat panel can widen to almost the whole node graph." \
-            || gh release upload v2.4.2 Lumacat-Setup-2.4.2.zip --clobber
+          gh release create v2.5.0 Lumacat-Setup-2.5.0.zip \
+            --target main --title "Lumacat 2.5.0" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.5.0: 컴프 챗에 Claude Code 연결 추가 (구독으로 API 요금 없이 루마캣 안에서 바로), 채팅 내용 선택·복사와 링크 열기, 채팅에서 프로젝트 설정(포맷·프록시) 변경, 소스 브라우저 실제 속도 미리보기·자세히 보기·작은 폴더·영상 대표 프레임, 회색 둥근 세로 탭, 노드 유리 느낌 강화와 흰 테두리, 긴 노드 이름 자동 축소. / EN: Comp Chat can run on your Claude Code (subscription, no API charges) right inside Lumacat; chat text can be selected/copied and links open; chat can change project format/proxy; Source Browser real-speed hover preview, details view, compact folders, movie poster frames; grey rounded vertical tabs; stronger glass nodes with white rim; long node names shrink to fit." \
+            || gh release upload v2.5.0 Lumacat-Setup-2.5.0.zip --clobber
