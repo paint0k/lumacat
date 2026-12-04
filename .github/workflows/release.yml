@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.1.0.zip.part* > Lumacat-Setup-2.1.0.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.1.0.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.1.1.zip.part* > Lumacat-Setup-2.1.1.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.1.1.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.1.0 Lumacat-Setup-2.1.0.zip \
-            --target main --title "Lumacat 2.1.0" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.1: 재생 구간(in/out) 표시를 플레이 버튼 양옆의 '모서리 둥근 다이아몬드'로 바꾸고, 재생 버튼들의 바깥쪽 끝으로 옮겼습니다 — 지정 전에는 흰색, 지정하면 파란색이 됩니다. 타임라인의 in/out 세로선도 파란색으로 바꿔서 현재 프레임(노란색)과 확실히 구분됩니다. CameraShake의 흔들림 경로를 각진 직선 대신 부드러운 곡선으로 만들어 관성이 있는 자연스러운 움직임이 됩니다 (노이즈 보간을 quintic으로 올려 실제 렌더 모션에도 함께 적용). 노드 그래프 오른쪽 속성 패널(N-패널) 위에서 마우스 휠을 돌리면 노드 그래프가 줌 아웃되던 문제를 고쳐, 이제 패널 안이 스크롤됩니다. 노드 그래프 오른쪽에 세로 탭 2개를 뒀습니다 — 위(민트)는 속성, 그 아래(주황)는 프로젝트 세팅이며, 하나를 열면 다른 하나가 닫히고 둘 다 닫을 수도 있습니다. Write 노드의 썸네일(postage stamp)을 기본으로 꺼서, 무거운 트리를 미리 연산하지 않도록 했습니다 (필요하면 Write 속성창에서 다시 켜면 보입니다). 그리고 앱 코드 보호(난독화)를 적용했습니다." \
-            || gh release upload v2.1.0 Lumacat-Setup-2.1.0.zip --clobber
+          gh release create v2.1.1 Lumacat-Setup-2.1.1.zip \
+            --target main --title "Lumacat 2.1.1" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.1.1: 로토와 로토페인트에 플래너 트래킹을 넣었습니다 — 셰이프를 그리고 '플래너 트래커 만들어 연결'을 누르면 추적할 평면(벽·간판·화면)에 맞춰진 트래커가 생기고, 뷰어에서 네 모서리로 추적한 다음 '선택한 셰이프에 트랙 적용'을 누르면 점들이 그 평면의 원근을 따라 함께 움직입니다. 기본 모양은 기준 프레임에서 그대로 수정할 수 있습니다. 노드 그래프에서 연산 중인 노드와 그 연결선이 (원래 녹색에서 더 밝게) 빛나고, 렌더할 때 노드별 처리 시간(ms)이 표시됩니다. 노드 그래프 오른쪽의 세로 탭이 패널 가장자리를 제대로 따라오고 프로젝트 세팅 탭도 전환되며, 속성 패널(N-패널)에서 숫자 입력과 Ctrl+Shift 드래그가 안 되던 문제를 고쳤습니다. FrameRange 노드의 숫자 입력과 드래그(1000 단위로 튀던 것)를 고쳤고, 뷰어 쪽 속성 접기 탭을 노드 그래프 탭과 같은 모양으로 통일했습니다. 타임라인에서 읽어둔(캐시된) 프레임 표시가 재생을 멈추면 사라지던 문제를 고쳤습니다. 노드 그래프에서 스페이스바로 전체 화면을 켭니다(검색 단축키는 Tab 그대로)." \
+            || gh release upload v2.1.1 Lumacat-Setup-2.1.1.zip --clobber
