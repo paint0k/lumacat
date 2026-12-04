@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.4.1.zip.part* > Lumacat-Setup-2.4.1.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.4.1.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.4.2.zip.part* > Lumacat-Setup-2.4.2.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.4.2.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.4.1 Lumacat-Setup-2.4.1.zip \
-            --target main --title "Lumacat 2.4.1" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.4.1: 컴프 챗에서 API 키를 지우지 않고도 API(앱 안에서 바로)와 Claude 앱 중 고를 수 있습니다. 채팅 위 배지를 누르거나 ⚙에서 바꿉니다. / EN: Comp Chat can switch between the API (right in the app) and the Claude app without removing the key: click the badge above the chat or choose in ⚙." \
-            || gh release upload v2.4.1 Lumacat-Setup-2.4.1.zip --clobber
+          gh release create v2.4.2 Lumacat-Setup-2.4.2.zip \
+            --target main --title "Lumacat 2.4.2" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.4.2: 컴프 챗 새 대화(+)를 눌러도 지난 대화가 ⏱ 목록에 보관되어 다시 열 수 있습니다. 채팅 글자를 기본 15% 크게, Ctrl+휠 또는 ⚙의 A−/A+로 조절. 채팅 패널을 노드그래프 거의 전체 폭까지 넓힐 수 있습니다. / EN: Comp Chat New chat (+) keeps the previous chat under ⏱ so you can reopen it. Chat text 15% larger by default, adjustable with Ctrl+wheel or A−/A+ in ⚙. The chat panel can widen to almost the whole node graph." \
+            || gh release upload v2.4.2 Lumacat-Setup-2.4.2.zip --clobber
