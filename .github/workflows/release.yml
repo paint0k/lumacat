@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.13.zip.part* > Lumacat-Setup-2.7.13.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.13.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.14.zip.part* > Lumacat-Setup-2.7.14.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.14.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.13 Lumacat-Setup-2.7.13.zip \
-            --target main --title "Lumacat 2.7.13" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.13: 레이어 페이지 퍼펫 핀: 핀 도구(Ctrl+P, 다시 누르면 위치 → 스타치 → 오버랩)로 레이어를 클릭해 핀을 찍고 끌어서 구부리기 (모양을 최대한 유지하는 메시 변형, 핀은 자동으로 키 생성). 스타치 핀은 주변을 단단하게, 오버랩 핀은 겹칠 때 앞에 그림. 구부린 부분은 레이어 상자 밖으로 나갈 수 있음. 타임라인·그래프 에디터·익스프레션에서 핀 값 사용, Comp Chat 도구 layer_puppet." \
-            || gh release upload v2.7.13 Lumacat-Setup-2.7.13.zip --clobber
+          gh release create v2.7.14 Lumacat-Setup-2.7.14.zip \
+            --target main --title "Lumacat 2.7.14" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.14: 레이어 페이지 AI 로토 브러시: 로토 브러시 도구(Alt+W)로 대상을 칠하면 내 컴퓨터의 AI 모델이 바로 따내고(Alt+칠하기 = 빼기), 뷰어 아래 바에서 앞/뒤로 프레임을 따라가며 마스크를 이어감. 칠하는 동안은 레이어 전체와 분홍 테두리를 보여줌. 가장자리 다듬기(머리카락), 페더, 가장자리 이동. '사람 자동' 버튼으로 칠하지 않고 사람만 자동으로 따는 AI 매트 추가. 이펙트 목록 Keying에 AI Roto Brush, AI Person Matte 추가. Comp Chat 도구 layer_roto." \
+            || gh release upload v2.7.14 Lumacat-Setup-2.7.14.zip --clobber
