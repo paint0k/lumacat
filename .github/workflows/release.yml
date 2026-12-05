@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.0.zip.part* > Lumacat-Setup-2.7.0.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.0.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.1.zip.part* > Lumacat-Setup-2.7.1.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.1.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.0 Lumacat-Setup-2.7.0.zip \
-            --target main --title "Lumacat 2.7.0" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.0: 레이어 페이지 그래프 에디터 (Shift+F3). 타임라인 안에서 값 그래프·속도 그래프, 핸들로 속도와 영향(influence) 조절, 이지 이즈 (F9 / Shift+F9 / Ctrl+Shift+F9), 키프레임 속도 창 (Ctrl+Shift+K), 키프레임 보간 창 (Ctrl+Alt+K), Ctrl+Alt+H 홀드 켜고 끄기, 키 Ctrl+클릭 = 선형 ↔ 자동 베지어, 키 모양으로 보간 표시. Comp Chat 도구 layer_keys / layer_ease / layer_graph_editor 추가." \
-            || gh release upload v2.7.0 Lumacat-Setup-2.7.0.zip --clobber
+          gh release create v2.7.1 Lumacat-Setup-2.7.1.zip \
+            --target main --title "Lumacat 2.7.1" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.1: 소스 브라우저를 열어두면 동영상 썸네일이 한꺼번에 깜박이던 문제 수정 (폴더를 다시 읽을 때 이미 만든 썸네일을 바로 다시 그림, 네트워크 드라이브 시간 흔들림 무시). 2.7.0 그래프 에디터 포함." \
+            || gh release upload v2.7.1 Lumacat-Setup-2.7.1.zip --clobber
