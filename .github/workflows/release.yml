@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.6.zip.part* > Lumacat-Setup-2.7.6.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.6.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.7.zip.part* > Lumacat-Setup-2.7.7.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.7.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.6 Lumacat-Setup-2.7.6.zip \
-            --target main --title "Lumacat 2.7.6" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.6: 썸네일 Read 노드를 다른 노드와 같은 크기로 되돌리고 안의 그림만 크게 (여백 1.5px, 모서리 라운딩을 맞춰 테두리 두께 일정), 썸네일 노드는 반사광 없이 깔끔하게. colorspace default일 때 실제 값 표시 유지. 2.7.5 레이어 익스프레션 포함." \
-            || gh release upload v2.7.6 Lumacat-Setup-2.7.6.zip --clobber
+          gh release create v2.7.7 Lumacat-Setup-2.7.7.zip \
+            --target main --title "Lumacat 2.7.7" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.7: 썸네일 Read 노드 이름을 정확히 가운데로, 썸네일 위쪽 가장자리에 연한 유리 반사광." \
+            || gh release upload v2.7.7 Lumacat-Setup-2.7.7.zip --clobber
