@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.4.zip.part* > Lumacat-Setup-2.7.4.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.4.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.5.zip.part* > Lumacat-Setup-2.7.5.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.5.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.4 Lumacat-Setup-2.7.4.zip \
-            --target main --title "Lumacat 2.7.4" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.4: Read 노드 썸네일을 더 크게, 썸네일 둘레 테두리는 더 얇게. colorspace가 default일 때 실제로 읽는 값을 default (sRGB)처럼 보여주고, 노드 파일명 아래에도 (sRGB)·(rec709)처럼 표시. 2.7.3 셰이프 레이어 포함." \
-            || gh release upload v2.7.4 Lumacat-Setup-2.7.4.zip --clobber
+          gh release create v2.7.5 Lumacat-Setup-2.7.5.zip \
+            --target main --title "Lumacat 2.7.5" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.5: 레이어 페이지 속성별 익스프레션. 스톱워치를 Alt+클릭하면 속성 밑에 식 입력 줄이 생김. wiggle(2, 30), loopOut(\"cycle\" / \"pingpong\" / \"offset\" / \"continue\"), loopIn, time, value, index, linear/ease, random/seedRandom, posterizeTime, valueAtTime, 다른 레이어 참조 thisComp.layer(\"이름\").transform.position, 이펙트 값 effect(\"이름\")(\"값\"), var/if/for, 배열 벡터 계산 (value + [100, 0]). = 버튼으로 켜고 끄기, 오류는 빨간 줄로 표시. EE 키로 익스프레션 있는 속성만 보기. Comp Chat 도구 layer_expression 추가." \
+            || gh release upload v2.7.5 Lumacat-Setup-2.7.5.zip --clobber
