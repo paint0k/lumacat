@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.10.zip.part* > Lumacat-Setup-2.7.10.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.10.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.11.zip.part* > Lumacat-Setup-2.7.11.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.11.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.10 Lumacat-Setup-2.7.10.zip \
-            --target main --title "Lumacat 2.7.10" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.10: 뷰어 위 f·y·s 슬라이더도 AI 노드 색(민트·라벤더·핑크)으로, 모든 페이지에서 같은 색." \
-            || gh release upload v2.7.10 Lumacat-Setup-2.7.10.zip --clobber
+          gh release create v2.7.11 Lumacat-Setup-2.7.11.zip \
+            --target main --title "Lumacat 2.7.11" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.11: 레이어 페이지 솔리드 레이어에 건 블러·글로우·Minimax 같은 이펙트가 이제 레이어 가장자리 밖으로 자연스럽게 번집니다 (마스크도 이펙트 앞에 적용). 위치값을 쓰는 이펙트가 있으면 예전처럼 동작." \
+            || gh release upload v2.7.11 Lumacat-Setup-2.7.11.zip --clobber
