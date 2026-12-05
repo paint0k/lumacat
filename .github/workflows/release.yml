@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.3.zip.part* > Lumacat-Setup-2.7.3.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.3.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.4.zip.part* > Lumacat-Setup-2.7.4.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.4.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.3 Lumacat-Setup-2.7.3.zip \
-            --target main --title "Lumacat 2.7.3" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.3: 레이어 페이지 셰이프 레이어 Contents. 타임라인에서 Contents ▸ Add ▸ 로 그룹 추가 (사각형·타원·별·선·패스), 그룹마다 채우기·선 (그라디언트 포함), 트림 패스, 리피터, 퍼커&블로트, 지그재그, 위글 패스, 트위스트, 그룹 트랜스폼. 그룹 켜기/끄기, 순서 바꾸기, 복제, 이름 바꾸기. 사각형/타원 도구(Q)로 레이어를 고르지 않고 그리면 새 셰이프 레이어, 셰이프 레이어를 고르고 그리면 그룹 추가. 키프레임·그래프 에디터·U 키 지원. Comp Chat 도구 layer_shape 추가. 2.7.2 텍스트 애니메이터 포함." \
-            || gh release upload v2.7.3 Lumacat-Setup-2.7.3.zip --clobber
+          gh release create v2.7.4 Lumacat-Setup-2.7.4.zip \
+            --target main --title "Lumacat 2.7.4" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.4: Read 노드 썸네일을 더 크게, 썸네일 둘레 테두리는 더 얇게. colorspace가 default일 때 실제로 읽는 값을 default (sRGB)처럼 보여주고, 노드 파일명 아래에도 (sRGB)·(rec709)처럼 표시. 2.7.3 셰이프 레이어 포함." \
+            || gh release upload v2.7.4 Lumacat-Setup-2.7.4.zip --clobber
