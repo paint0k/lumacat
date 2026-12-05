@@ -20,5 +20,5 @@ jobs:
         run: |
           gh release create v2.7.6 Lumacat-Setup-2.7.6.zip \
             --target main --title "Lumacat 2.7.6" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.6: 썸네일 Read 노드를 다른 노드와 같은 크기로 되돌리고 안의 그림만 크게 (여백 1.5px, 모서리 라운딩을 맞춰 테두리 두께 일정), 썸네일 노드는 반사광 없이 깔끔하게. colorspace default일 때 실제 값 표시 유지. 2.7.5 레이어 익스프레션 포함."cycle\" / \"pingpong\" / \"offset\" / \"continue\"), loopIn, time, value, index, linear/ease, random/seedRandom, posterizeTime, valueAtTime, 다른 레이어 참조 thisComp.layer(\"이름\").transform.position, 이펙트 값 effect(\"이름\")(\"값\"), var/if/for, 배열 벡터 계산 (value + [100, 0]). = 버튼으로 켜고 끄기, 오류는 빨간 줄로 표시. EE 키로 익스프레션 있는 속성만 보기. Comp Chat 도구 layer_expression 추가." \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.6: 썸네일 Read 노드를 다른 노드와 같은 크기로 되돌리고 안의 그림만 크게 (여백 1.5px, 모서리 라운딩을 맞춰 테두리 두께 일정), 썸네일 노드는 반사광 없이 깔끔하게. colorspace default일 때 실제 값 표시 유지. 2.7.5 레이어 익스프레션 포함." \
             || gh release upload v2.7.6 Lumacat-Setup-2.7.6.zip --clobber
