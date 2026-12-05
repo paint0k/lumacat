@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.1.zip.part* > Lumacat-Setup-2.7.1.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.1.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.2.zip.part* > Lumacat-Setup-2.7.2.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.2.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.1 Lumacat-Setup-2.7.1.zip \
-            --target main --title "Lumacat 2.7.1" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.1: 소스 브라우저를 열어두면 동영상 썸네일이 한꺼번에 깜박이던 문제 수정 (폴더를 다시 읽을 때 이미 만든 썸네일을 바로 다시 그림, 네트워크 드라이브 시간 흔들림 무시). 2.7.0 그래프 에디터 포함." \
-            || gh release upload v2.7.1 Lumacat-Setup-2.7.1.zip --clobber
+          gh release create v2.7.2 Lumacat-Setup-2.7.2.zip \
+            --target main --title "Lumacat 2.7.2" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.2: 레이어 페이지 텍스트 애니메이터. 텍스트 레이어 ▸ Animate ▸ 로 글자별 애니메이터 추가 (위치·크기·회전·불투명도·채우기 색·자간·기울이기), 레인지 셀렉터 (Start/End/Offset, 글자/단어/줄 기준, 모양, Ease High/Low, 순서 무작위), 위글리 셀렉터, 프리셋 6종 (페이드 인, 타자기, 단어 슬라이드 업, 스케일 팝, 회전 등장, 위글). 키프레임·그래프 에디터·U 키 모두 지원. Comp Chat 도구 layer_text_animator 추가." \
+            || gh release upload v2.7.2 Lumacat-Setup-2.7.2.zip --clobber
