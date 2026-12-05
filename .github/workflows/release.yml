@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.12.zip.part* > Lumacat-Setup-2.7.12.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.12.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.13.zip.part* > Lumacat-Setup-2.7.13.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.13.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.12 Lumacat-Setup-2.7.12.zip \
-            --target main --title "Lumacat 2.7.12" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.12: 레이어 페이지 타임라인에 모션 블러 켜기/끄기 버튼, 빨리 움직이는 레이어일수록 샘플을 늘리는 적응형 샘플 한도 (컴프 설정), 셔터 각도 0도 허용, Comp Chat으로 모션 블러 설정 (layer_motion_blur)." \
-            || gh release upload v2.7.12 Lumacat-Setup-2.7.12.zip --clobber
+          gh release create v2.7.13 Lumacat-Setup-2.7.13.zip \
+            --target main --title "Lumacat 2.7.13" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.13: 레이어 페이지 퍼펫 핀: 핀 도구(Ctrl+P, 다시 누르면 위치 → 스타치 → 오버랩)로 레이어를 클릭해 핀을 찍고 끌어서 구부리기 (모양을 최대한 유지하는 메시 변형, 핀은 자동으로 키 생성). 스타치 핀은 주변을 단단하게, 오버랩 핀은 겹칠 때 앞에 그림. 구부린 부분은 레이어 상자 밖으로 나갈 수 있음. 타임라인·그래프 에디터·익스프레션에서 핀 값 사용, Comp Chat 도구 layer_puppet." \
+            || gh release upload v2.7.13 Lumacat-Setup-2.7.13.zip --clobber
