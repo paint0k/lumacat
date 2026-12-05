@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.6.1.zip.part* > Lumacat-Setup-2.6.1.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.6.1.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.6.2.zip.part* > Lumacat-Setup-2.6.2.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.6.2.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.6.1 Lumacat-Setup-2.6.1.zip \
-            --target main --title "Lumacat 2.6.1" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.6.1: Comp Chat이 요청마다 2D 합성, Blender 재렌더, AI 생성 중 시간·퀄리티·비용이 가장 합리적인 방법을 골라 이유와 함께 진행(AI 생성은 비용 안내 후 확인)." \
-            || gh release upload v2.6.1 Lumacat-Setup-2.6.1.zip --clobber
+          gh release create v2.6.2 Lumacat-Setup-2.6.2.zip \
+            --target main --title "Lumacat 2.6.2" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.6.2: Comp Chat(과 Claude 연결)이 편집 페이지 타임라인(클립 넣기·자르기·트림·이동·속도·페이드·트랜지션·출력)과 레이어 페이지(레이어 컴프, 레이어 추가·순서·키프레임·이펙트·프리컴포즈)를 직접 다룸, 브라우저 폴더 파일 목록 읽기, 가짜 경로 렌더 방지. 노드 그래프 N패널 탭이 패널을 따라 움직이고 옆 창 탭과 겹치지 않음, 채팅 탭 맨 위." \
+            || gh release upload v2.6.2 Lumacat-Setup-2.6.2.zip --clobber
