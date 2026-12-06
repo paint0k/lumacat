@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.21.zip.part* > Lumacat-Setup-2.7.21.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.21.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.22.zip.part* > Lumacat-Setup-2.7.22.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.22.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.21 Lumacat-Setup-2.7.21.zip \
-            --target main --title "Lumacat 2.7.21" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.21: 2.7.21 — Talk to Comp Chat: a microphone button next to Send. Hold it and speak (release to send), or click once to start and again to stop; Ctrl+Shift+Space does the same and Esc cancels. Speech is turned into text on this computer with the built-in speech engine (the same one as auto subtitles; the model is downloaded once the first time, nothing is uploaded). Chat settings: speaking language, model, and whether to send right away or leave the text in the box. " \
-            || gh release upload v2.7.21 Lumacat-Setup-2.7.21.zip --clobber
+          gh release create v2.7.22 Lumacat-Setup-2.7.22.zip \
+            --target main --title "Lumacat 2.7.22" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.22: 2.7.22 — Layer styles on the Layer page: right-click a layer ▸ Layer Styles for drop shadow, inner shadow, outer glow, inner glow, bevel and emboss (inner/outer/emboss/pillow), colour overlay, gradient overlay and stroke (outside/inside/centre). Styles draw past the layer's box, follow its masks, stay after its effects, and every value can be keyed; chat/MCP tool layer_style. Chat microphone: an on/off switch in chat settings, and the fast Small speech model is used by default. " \
+            || gh release upload v2.7.22 Lumacat-Setup-2.7.22.zip --clobber
