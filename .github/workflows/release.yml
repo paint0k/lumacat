@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.25.zip.part* > Lumacat-Setup-2.7.25.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.25.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.26.zip.part* > Lumacat-Setup-2.7.26.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.26.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.25 Lumacat-Setup-2.7.25.zip \
-            --target main --title "Lumacat 2.7.25" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.25: Shape layers get Offset Paths and Merge Paths. Offset Paths grows or shrinks a path with miter, round or bevel corners and can make several rings (copies, copy offset). Merge Paths joins a group with the groups below it into one shape: add, subtract, intersect or exclude, then fills and strokes the merged outline (no seams inside); offset and trim work on the merged shape too. Both are in Contents ▸ Add and work from chat. " \
-            || gh release upload v2.7.25 Lumacat-Setup-2.7.25.zip --clobber
+          gh release create v2.7.26 Lumacat-Setup-2.7.26.zip \
+            --target main --title "Lumacat 2.7.26" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.26: Sequence Layers on the Layer page: select layers in the order you want, right-click ▸ Sequence Layers… (or the keyframe assistant menu) and they are placed one after another, with an optional overlap in frames and a transition: off, dissolve front layer, or cross dissolve front and back layers (opacity keys). One undo puts everything back. Works from chat too. " \
+            || gh release upload v2.7.26 Lumacat-Setup-2.7.26.zip --clobber
