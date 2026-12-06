@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.40.zip.part* > Lumacat-Setup-2.7.40.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.40.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.41.zip.part* > Lumacat-Setup-2.7.41.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.41.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.40 Lumacat-Setup-2.7.40.zip \
-            --target main --title "Lumacat 2.7.40" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.40: Comp Chat: Claude가 작업하는 중에 보낸 메시지가 사라지지 않고 '대기 중'으로 바로 보이고, 작업 중간(도구 사이)이나 끝난 뒤에 자동으로 전달돼요. Esc = 작업 멈추기, Ctrl+Enter 또는 '멈추고 지금 보내기' = 멈추고 바로 보내기, ✕ = 보내지 않기. " \
-            || gh release upload v2.7.40 Lumacat-Setup-2.7.40.zip --clobber
+          gh release create v2.7.41 Lumacat-Setup-2.7.41.zip \
+            --target main --title "Lumacat 2.7.41" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.41: Source Browser and file dialog: delete files, sequences and folders (Delete = Recycle Bin, network drives and Shift+Delete ask first and delete permanently, right-click menu). " \
+            || gh release upload v2.7.41 Lumacat-Setup-2.7.41.zip --clobber
