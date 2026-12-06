@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.31.zip.part* > Lumacat-Setup-2.7.31.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.31.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.32.zip.part* > Lumacat-Setup-2.7.32.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.32.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.31 Lumacat-Setup-2.7.31.zip \
-            --target main --title "Lumacat 2.7.31" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.31: Paint on layers: Brush, Clone Stamp and Eraser tools on the Layer page (Ctrl+B cycles them). Paint straight on a layer in the viewer with colour, size, hardness and opacity; strokes can last from this frame on, one frame or all frames. Clone Stamp: Alt+click to set the source, with an Aligned option. Eraser removes the layer itself or only the paint. Strokes stay editable as a Paint effect on the layer, and work from chat too. " \
-            || gh release upload v2.7.31 Lumacat-Setup-2.7.31.zip --clobber
+          gh release create v2.7.32 Lumacat-Setup-2.7.32.zip \
+            --target main --title "Lumacat 2.7.32" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.32: 3D extrusion for text and shape layers: turn a text or shape layer 3D and set Geometry Options ▸ Extrusion Depth in the timeline. The sides are drawn in their own side colour, shaded darker toward the back, and hold up when the layer turns or the camera moves. Depth, side colour and shading can be keyed. Works from chat too. " \
+            || gh release upload v2.7.32 Lumacat-Setup-2.7.32.zip --clobber
