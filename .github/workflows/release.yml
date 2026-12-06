@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.43.zip.part* > Lumacat-Setup-2.7.43.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.43.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.44.zip.part* > Lumacat-Setup-2.7.44.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.44.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.43 Lumacat-Setup-2.7.43.zip \
-            --target main --title "Lumacat 2.7.43" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.43: PNG(8·16비트)와 EXR(ZIP/ZIP1/RLE/무압축, half·float) 시퀀스를 새 네이티브 디코더로 읽어서 원본 크기(1:1) 재생이 훨씬 빨라졌어요 (4K EXR 한 장 약 4~5배, 연속 읽기 약 5배). 레이어가 많은 EXR이나 다른 압축 방식은 예전처럼 읽어요. " \
-            || gh release upload v2.7.43 Lumacat-Setup-2.7.43.zip --clobber
+          gh release create v2.7.44 Lumacat-Setup-2.7.44.zip \
+            --target main --title "Lumacat 2.7.44" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.44: 재생 시작 지연 수정: 재생을 누르면 화면 프레임을 먼저 읽고(이전엔 미리읽기 12장 뒤라 네트워크 드라이브에서 1~2초 대기), 멈춰 있는 동안 다음 프레임을 재생 크기로 미리 읽어 바로 재생돼. 소스 브라우저에서 본 영상은 다시 분석하지 않아 가져오기가 빨라지고, 노드 썸네일 갱신은 재생이 시작되면 멈춰 양보해. (끄기: localStorage compio.preroll=0) " \
+            || gh release upload v2.7.44 Lumacat-Setup-2.7.44.zip --clobber
