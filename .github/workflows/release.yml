@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.28.zip.part* > Lumacat-Setup-2.7.28.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.28.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.29.zip.part* > Lumacat-Setup-2.7.29.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.29.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.28 Lumacat-Setup-2.7.28.zip \
-            --target main --title "Lumacat 2.7.28" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.28: Text on a path on the Layer page: draw a mask on a text layer, open Text ▸ Path Options in the timeline and pick it as the Path. The letters ride along the line, standing up from it (Perpendicular To Path), with Reverse Path, Force Alignment and keyable First / Last Margin to slide the text along. Moving the mask moves the text, and text animators still work on top. From chat it can also lay text around a circle or through a list of points. " \
-            || gh release upload v2.7.28 Lumacat-Setup-2.7.28.zip --clobber
+          gh release create v2.7.29 Lumacat-Setup-2.7.29.zip \
+            --target main --title "Lumacat 2.7.29" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.29: Keyframe helpers on the Layer page. Motion Sketch (layer right-click): drag in the viewer and the layer's position is recorded as keys from the current time, with capture speed and smoothing. Wiggler (select 2+ keys, keyframe right-click ▸ Keyframe Assistant): adds random wiggle keys between them with frequency, magnitude, smooth or jagged noise and per-dimension options. Smoother: thins out a dense run of keys into a few smooth ones within a tolerance. All of it stays as normal editable keys, and works from chat too. " \
+            || gh release upload v2.7.29 Lumacat-Setup-2.7.29.zip --clobber
