@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.22.zip.part* > Lumacat-Setup-2.7.22.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.22.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.23.zip.part* > Lumacat-Setup-2.7.23.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.23.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.22 Lumacat-Setup-2.7.22.zip \
-            --target main --title "Lumacat 2.7.22" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.22: 2.7.22 — Layer styles on the Layer page: right-click a layer ▸ Layer Styles for drop shadow, inner shadow, outer glow, inner glow, bevel and emboss (inner/outer/emboss/pillow), colour overlay, gradient overlay and stroke (outside/inside/centre). Styles draw past the layer's box, follow its masks, stay after its effects, and every value can be keyed; chat/MCP tool layer_style. Chat microphone: an on/off switch in chat settings, and the fast Small speech model is used by default. " \
-            || gh release upload v2.7.22 Lumacat-Setup-2.7.22.zip --clobber
+          gh release create v2.7.23 Lumacat-Setup-2.7.23.zip \
+            --target main --title "Lumacat 2.7.23" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.23: Phone remote for the chat: press 📱 in the chat, scan the QR code with your phone on the same Wi-Fi, and type or dictate with the phone keyboard mic. Messages go into the Lumacat chat and the conversation shows live on both the PC and the phone (stop button included). Works only on the local network and only with the secret key in the address; you can make a new key any time. " \
+            || gh release upload v2.7.23 Lumacat-Setup-2.7.23.zip --clobber
