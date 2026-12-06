@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.20.zip.part* > Lumacat-Setup-2.7.20.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.20.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.21.zip.part* > Lumacat-Setup-2.7.21.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.21.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.20 Lumacat-Setup-2.7.20.zip \
-            --target main --title "Lumacat 2.7.20" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.20: 2.7.20 — Motion know-how for Comp Chat and MCP: new guides on motion (easing, timing, overshoot, bounce, stagger), design (layout, safe areas, typography, colour), video (rhythm, camera feel, look, compositing details), editing feel (cut timing, match cuts, J/L cuts, music) and title sequences (openers, text reveals, lower thirds, end logos). New layer_recipe tool applies 33 proven techniques as normal, editable keyframes: fade/slide/scale pop/overshoot/bounce/spin/blur/flicker entrances and exits, wipe reveal, light sweep, logo reveal, cascade, tracking expand, typewriter and other text reveals, line draw, beat pulse, impact shake, camera push with parallax, handheld, swing, float, loop spin; several layers at once with stagger. The chat's edit/layer tools now switch on by themselves on the Layer and Edit pages. " \
-            || gh release upload v2.7.20 Lumacat-Setup-2.7.20.zip --clobber
+          gh release create v2.7.21 Lumacat-Setup-2.7.21.zip \
+            --target main --title "Lumacat 2.7.21" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.21: 2.7.21 — Talk to Comp Chat: a microphone button next to Send. Hold it and speak (release to send), or click once to start and again to stop; Ctrl+Shift+Space does the same and Esc cancels. Speech is turned into text on this computer with the built-in speech engine (the same one as auto subtitles; the model is downloaded once the first time, nothing is uploaded). Chat settings: speaking language, model, and whether to send right away or leave the text in the box. " \
+            || gh release upload v2.7.21 Lumacat-Setup-2.7.21.zip --clobber
