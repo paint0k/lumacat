@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.37.zip.part* > Lumacat-Setup-2.7.37.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.37.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.38.zip.part* > Lumacat-Setup-2.7.38.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.38.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.37 Lumacat-Setup-2.7.37.zip \
-            --target main --title "Lumacat 2.7.37" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.37: Comp Chat can now do viewer clicks itself instead of asking you: place Tracker points, click include/exclude points and boxes on a Segment node and propagate the mask, draw and planar-track Roto shapes. New view_grid tool shows the picture with pixel coordinates so the chat finds the exact spot. Fix: Lumacat no longer opens by itself when Windows starts. The Claude app connection now answers its start-up check without launching Lumacat; Lumacat only starts when the chat really uses a tool. " \
-            || gh release upload v2.7.37 Lumacat-Setup-2.7.37.zip --clobber
+          gh release create v2.7.38 Lumacat-Setup-2.7.38.zip \
+            --target main --title "Lumacat 2.7.38" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.38: PNG/EXR 시퀀스를 여러 개 넣었을 때 노드 썸네일이 훨씬 빨리 떠요 (작은 크기로만 디코드하고 여러 코어에서 동시에 처리, EXR은 필요한 줄만 풀기). 썸네일이 하나씩 순서대로 늦게 뜨던 문제도 고쳤어요. " \
+            || gh release upload v2.7.38 Lumacat-Setup-2.7.38.zip --clobber
