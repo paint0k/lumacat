@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.26.zip.part* > Lumacat-Setup-2.7.26.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.26.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.27.zip.part* > Lumacat-Setup-2.7.27.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.27.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.26 Lumacat-Setup-2.7.26.zip \
-            --target main --title "Lumacat 2.7.26" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.26: Sequence Layers on the Layer page: select layers in the order you want, right-click ▸ Sequence Layers… (or the keyframe assistant menu) and they are placed one after another, with an optional overlap in frames and a transition: off, dissolve front layer, or cross dissolve front and back layers (opacity keys). One undo puts everything back. Works from chat too. " \
-            || gh release upload v2.7.26 Lumacat-Setup-2.7.26.zip --clobber
+          gh release create v2.7.27 Lumacat-Setup-2.7.27.zip \
+            --target main --title "Lumacat 2.7.27" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.27: 3D Camera Tracker on the Layer page: select a footage layer, pick the 3D tracker tool (or right-click ▸ Track Camera (3D)) and press Analyse. It follows features over the layer, solves the camera and lens, and shows the points in the viewer (green = good). Drag a box or click to pick points, then make Text + camera, Solid + camera, Null + camera or just the camera: a keyed camera layer plus a 3D layer sitting on the picked points (lying on their plane with 3+ points). Ground + origin turns the picked points into the floor. Drop bad points + re-solve cleans up. Works from chat too. " \
+            || gh release upload v2.7.27 Lumacat-Setup-2.7.27.zip --clobber
