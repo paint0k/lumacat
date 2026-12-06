@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.35.zip.part* > Lumacat-Setup-2.7.35.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.35.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.36.zip.part* > Lumacat-Setup-2.7.36.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.36.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.35 Lumacat-Setup-2.7.35.zip \
-            --target main --title "Lumacat 2.7.35" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.35: Fixes: the window no longer pops back up while chat is working with it minimized (the taskbar only flashes when chat needs your OK). Chat no longer stops with an 'Invalid signature in thinking block' error when saver mode trims old captures, and recovers by itself if it ever happens. Backdrops: dragging on the empty body now box-selects the nodes inside (drag the title strip to move it, Ctrl+drag to move the backdrop alone), and a box selection picks a backdrop only when it holds all of it. Number keys over a backdrop wire the selected node to the viewer instead of the backdrop, and old projects with a backdrop wired to the viewer are cleaned up. " \
-            || gh release upload v2.7.35 Lumacat-Setup-2.7.35.zip --clobber
+          gh release create v2.7.36 Lumacat-Setup-2.7.36.zip \
+            --target main --title "Lumacat 2.7.36" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.36: Backdrop notes: a Backdrop now has a note (multi-line text shown under its title, with its own note size) for writing down what a group of nodes does. Edit it in the Backdrop's properties. The title and note always show exactly as typed (never translated by the interface language). " \
+            || gh release upload v2.7.36 Lumacat-Setup-2.7.36.zip --clobber
