@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.41.zip.part* > Lumacat-Setup-2.7.41.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.41.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.42.zip.part* > Lumacat-Setup-2.7.42.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.42.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.41 Lumacat-Setup-2.7.41.zip \
-            --target main --title "Lumacat 2.7.41" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.41: Source Browser and file dialog: delete files, sequences and folders (Delete = Recycle Bin, network drives and Shift+Delete ask first and delete permanently, right-click menu). " \
-            || gh release upload v2.7.41 Lumacat-Setup-2.7.41.zip --clobber
+          gh release create v2.7.42 Lumacat-Setup-2.7.42.zip \
+            --target main --title "Lumacat 2.7.42" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.42: Node graph Theme menu: four node looks (Glass, Flat, Flat dark, Minimal grey: no reflection or glow, selected node gets only a thin white outline) and three slider colours (AI gradient, Yellow, Grey). New Minimal grey background. " \
+            || gh release upload v2.7.42 Lumacat-Setup-2.7.42.zip --clobber
