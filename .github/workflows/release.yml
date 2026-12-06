@@ -12,13 +12,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.17.zip.part* > Lumacat-Setup-2.7.17.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.17.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.18.zip.part* > Lumacat-Setup-2.7.18.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.18.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.17 Lumacat-Setup-2.7.17.zip \
-            --target main --title "Lumacat 2.7.17" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.17: 레이어 페이지 오디오: 가져오기로 오디오 파일(wav, mp3, aac, m4a, flac, ogg, aif)을 넣어 오디오 레이어로 쓰기. 레이어 막대 안에 파형 표시, 레이어마다 오디오 스위치(🔊). 타임라인 재생 때 소리도 같이 재생. 레이어 우클릭 → '오디오를 키프레임으로': 소리 크기로 매 프레임 키가 찍힌 널 레이어(Left/Right/Both Channels 슬라이더)를 만들어 익스프레션으로 크기·불투명도 등을 소리에 맞춰 움직이기. 이펙트 목록에 Slider Control 추가. Comp Chat 도구 layer_audio." \
-            || gh release upload v2.7.17 Lumacat-Setup-2.7.17.zip --clobber
+          gh release create v2.7.18 Lumacat-Setup-2.7.18.zip \
+            --target main --title "Lumacat 2.7.18" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.18: 레이어 페이지: 모션 그래픽 프로젝트 파일(.aep) 가져오기
+- File ▸ 프로젝트 파일 가져오기 (.aep)… 또는 .aep 파일을 창에 끌어다 놓기
+- 컴프(크기·fps·길이), 안에 든 컴프(프리컴프), 푸티지(파일 경로, 프로젝트 옆 폴더에서도 찾음), 솔리드, 널, 조정 레이어, 텍스트(글자·크기·색·정렬·글꼴)
+- 레이어 in/out·시작, 부모, 블렌드 모드, 트랙 매트, 스위치, 변형 키프레임(이즈 그대로), 마스크(모드·반전·키), 표현식, 익숙한 이름의 이펙트
+- 못 가져온 것(셰이프 내용, 텍스트 애니메이터, 카메라·라이트, 모르는 플러그인 이펙트, 없는 푸티지)은 가져온 뒤 목록으로 보여줘
+- 채팅 도구 layer_import_project (inspect / import)
+- 기존 JSON/.jsx 메뉴 이름 정리" \
+            || gh release upload v2.7.18 Lumacat-Setup-2.7.18.zip --clobber
