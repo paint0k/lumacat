@@ -12,13 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Join parts and check
         run: |
-          cat parts/Lumacat-Setup-2.7.16.zip.part* > Lumacat-Setup-2.7.16.zip
-          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.16.zip" | sha256sum -c -
+          cat parts/Lumacat-Setup-2.7.17.zip.part* > Lumacat-Setup-2.7.17.zip
+          echo "$(cat parts/sha256.txt)  Lumacat-Setup-2.7.17.zip" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v2.7.16 Lumacat-Setup-2.7.16.zip \
-            --target main --title "Lumacat 2.7.16" --latest \
-            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.16: 레이어 페이지 템플릿: 타임라인 속성 이름을 우클릭 → '템플릿 컨트롤로 추가'로 바꿀 값(글자, 색, 숫자, 위치, 체크, 메뉴)만 골라 두고, 타임라인 위 '템플릿' 창에서 값만 바꿈(애니메이션이 있는 값은 움직임을 유지한 채 전체가 이동). 컴프를 템플릿 라이브러리에 썸네일과 함께 저장하고, '사용'으로 새 컴프를 만들어 이름·색만 바꿔 쓰기. .lctpl 파일로 내보내기/가져오기해서 팀과 공유. Comp Chat 도구 layer_template." \
-            || gh release upload v2.7.16 Lumacat-Setup-2.7.16.zip --clobber
+          gh release create v2.7.17 Lumacat-Setup-2.7.17.zip \
+            --target main --title "Lumacat 2.7.17" --latest \
+            --notes "Windows 설치 파일입니다. zip 압축을 풀고 설치 프로그램을 실행하세요. 2.7.17: 레이어 페이지 오디오: 가져오기로 오디오 파일(wav, mp3, aac, m4a, flac, ogg, aif)을 넣어 오디오 레이어로 쓰기. 레이어 막대 안에 파형 표시, 레이어마다 오디오 스위치(🔊). 타임라인 재생 때 소리도 같이 재생. 레이어 우클릭 → '오디오를 키프레임으로': 소리 크기로 매 프레임 키가 찍힌 널 레이어(Left/Right/Both Channels 슬라이더)를 만들어 익스프레션으로 크기·불투명도 등을 소리에 맞춰 움직이기. 이펙트 목록에 Slider Control 추가. Comp Chat 도구 layer_audio." \
+            || gh release upload v2.7.17 Lumacat-Setup-2.7.17.zip --clobber
