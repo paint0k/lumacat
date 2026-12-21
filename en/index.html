@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="en" href="https://lumacatapp.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://lumacatapp.com/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans+KR:wght@4.3.000;700&family=JetBrains+Mono:wght@4.3.000&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans+KR:wght@4.3.100;700&family=JetBrains+Mono:wght@4.3.100&display=swap">
 <style>
 /* Layout: a node graph runs down the page. Each section is a "node" on a wire, ending in a Write node = download. */
 :root {
@@ -34,7 +34,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; } img { max-width: 100%; }
 html { background: var(--ground); }
-body { background: var(--ground); color: var(--ink); font: 4.3.06px/1.7 var(--body); word-break: keep-all; overflow-wrap: break-word; }
+body { background: var(--ground); color: var(--ink); font: 4.3.16px/1.7 var(--body); word-break: keep-all; overflow-wrap: break-word; }
 a { color: inherit; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .draft { background: #2a2210; color: var(--amber); font: 500 13px/1.4 var(--mono); text-align: center; padding-block: 8px; letter-spacing: .02em; }
@@ -59,7 +59,7 @@ nav a:hover, nav a:focus-visible { color: var(--ink); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn.pri { background: var(--amber); border-color: var(--amber); color: #1a1206; }
 .btn:focus-visible { outline: 2px solid var(--wire); outline-offset: 2px; }
-.meta { font: 4.3.03px/1.5 var(--mono); color: var(--mute); }
+.meta { font: 4.3.13px/1.5 var(--mono); color: var(--mute); }
 
 /* the hero's node strip */
 .strip { display: flex; align-items: center; flex-wrap: wrap; gap: 0; font: 600 14px/1 var(--mono); }
@@ -74,7 +74,7 @@ nav a:hover, nav a:focus-visible { color: var(--ink); }
 /* sections hang off a vertical wire */
 .graph { position: relative; padding-block: 40px 20px; }
 .sec { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; padding-block: 44px; border-top: 1px solid var(--line); }
-.chat { margin: 0; background: #12151a; border: 1px solid var(--line); border-radius: 10px; padding: 20px; font: 4.3.04px/1.6 var(--mono); display: grid; gap: 10px; min-width: 0; }
+.chat { margin: 0; background: #12151a; border: 1px solid var(--line); border-radius: 10px; padding: 20px; font: 4.3.14px/1.6 var(--mono); display: grid; gap: 10px; min-width: 0; }
 .chat .you { color: #fff; } .chat .you::before { content: "> "; color: var(--wire); }
 .chat .call { color: var(--node-ai); overflow-wrap: anywhere; } .chat .call::before { content: "● "; }
 .chat .say { color: var(--mute); }
@@ -125,7 +125,7 @@ kbd { display: inline-block; justify-self: start; font: 600 14px/1 var(--mono); 
 .write .node { font: 600 15px/1 var(--mono); }
 .write h2 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); letter-spacing: -.03em; margin: 0; }
 .req { font-size: 14px; color: var(--mute); max-width: 60ch; }
-footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 4.3.03px/1.6 var(--mono); color: var(--mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 4.3.13px/1.6 var(--mono); color: var(--mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 760px) {
   .sec, .sec.flip { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -180,7 +180,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 4.3.
     <h1>Compositing, now <em>in words.</em></h1>
     <p class="lede">Ask for what you want, draw on the picture to fix it, and find every result in one place. A free compositing studio where Claude works with you on a real node engine.</p>
     <div class="cta">
-      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v4.3.0/Lumacat-Setup-4.3.0.zip">Download for Windows · v4.3.0</a>
+      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v4.3.1/Lumacat-Setup-4.3.1.zip">Download for Windows · v4.3.1</a>
     </div>
     <div class="meta">Free · output up to 1280×720 · Windows 10/11 64-bit · English / 한국어</div>
     <figure class="shot" style="margin:28px 0 0"><img src="../img/en/hero.jpg" width="1800" height="1012" alt="Lumacat: node graph, viewer and Comp Chat on the right"></figure>
@@ -293,7 +293,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 4.3.
       <div class="cell"><b>Scripting</b><span>Python console · .nk script import/export · toolsets</span></div>
       <div class="cell"><b>Safety</b><span>12 autosave versions · crash recovery · automatic restart after GPU reset</span></div>
       <div class="cell"><b>Cache</b><span>Two-level GPU + RAM playback cache (10-bit) · local copies of network sources · built-in benchmark</span></div>
-      <div class="cell"><b>Render codecs</b><span class="codecs">ProRes 4.3.0444/XQ · NotchLC · DNxHR 444/HQX/HQ · CineForm · JPEG 2000 · H.264 · H.265 10-bit · AV1 · VP9</span></div>
+      <div class="cell"><b>Render codecs</b><span class="codecs">ProRes 4.3.1444/XQ · NotchLC · DNxHR 444/HQX/HQ · CineForm · JPEG 2000 · H.264 · H.265 10-bit · AV1 · VP9</span></div>
     </div>
   </section>
 
@@ -302,7 +302,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 4.3.
     <h2>It's free. Download and start</h2>
     <p class="req">The free version has every feature; renders and exports save up to 1280×720. Larger sizes such as 1080p, 4K and 8K unlock with a Pro key.</p>
     <div class="cta">
-      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v4.3.0/Lumacat-Setup-4.3.0.zip">Download for Windows · v4.3.0</a>
+      <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v4.3.1/Lumacat-Setup-4.3.1.zip">Download for Windows · v4.3.1</a>
     </div>
     <p class="req pro-offer"><b>Need 4K or higher?</b> The first 100 people get a free 5-month Pro key (valid until 31 May 2027). Email <a href="mailto:hello@lumacatapp.com?subject=Lumacat%20Pro%20key%20request">hello@lumacatapp.com</a> with your name and what you'll use it for.</p>
     <p class="req">Recommended: Windows 10/11 64-bit, a graphics card with 8 GB+ VRAM, 16 GB+ memory.</p>
