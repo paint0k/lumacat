@@ -1,0 +1,13 @@
+name: Claude Code installer
+on: { push: { branches: [mac-build], paths: ['.github/workflows/claude-install.yml'] } }
+permissions: { contents: read }
+jobs:
+  try:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - run: |
+          env -i HOME=$HOME USER=$USER PATH=/usr/bin:/bin:/usr/sbin:/sbin /bin/bash -c 'set -o pipefail; curl -fsSL https://claude.ai/install.sh | bash'; echo "EXIT $?"
+          ls -la ~/.local/bin/; ~/.local/bin/claude --version; ~/.local/bin/claude auth status || true
+          (sleep 20; pkill -f "auth login") & ~/.local/bin/claude auth login --claudeai </dev/null 2>&1 | sed -E 's/(code_challenge|state)=[^&]*/\1=x/g' | cut -c1-200 || true
