@@ -164,6 +164,13 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
 .outs .rl .run { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-right: 8px; }
 .outs b { margin-right: 8px; }
 .outs span { display: block; color: var(--mute); font-size: 12px; }
+.setup { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 22px 24px; display: grid; gap: 12px; }
+.setup h3 { margin: 0; font: 700 20px/1.3 var(--body); color: var(--ink); }
+.setup p { margin: 0; font-size: 15px; color: var(--mute); max-width: 68ch; }
+.setup ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; font-size: 15px; color: var(--ink); }
+.setup .cmd { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: stretch; }
+.setup code { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font: 500 14px/1.5 var(--mono); background: #0e1013; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; user-select: all; }
+.setup .cmd .btn { padding: 9px 16px; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -306,6 +313,16 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     </div>
     <p class="req pro-offer"><b>Need 4K or higher?</b> The first 100 people get a free 5-month Pro key (valid until 31 May 2027). Email <a href="mailto:hello@lumacatapp.com?subject=Lumacat%20Pro%20key%20request">hello@lumacatapp.com</a> with your name and what you'll use it for.</p>
     <p class="req">Recommended: Windows 10/11 64-bit, a graphics card with 8 GB+ VRAM, 16 GB+ memory.</p>
+    <div class="setup" id="setup">
+      <h3>Turning on the chat, once per PC</h3>
+      <p>The chat runs on your own Claude or ChatGPT subscription. For Claude, install Claude Code once on each PC. It needs a paid plan such as Pro or Max.</p>
+      <ol>
+        <li>Open <b>PowerShell</b> from the Start menu.</li>
+        <li>Paste this line and press Enter.<div class="cmd"><code id="ccline">irm https://claude.ai/install.ps1 | iex</code><button class="btn" type="button" onclick="var b=this;getSelection().selectAllChildren(document.getElementById('ccline'));if(document.execCommand('copy')){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy'},1600)}">Copy</button></div></li>
+        <li>When it finishes, press <b>Sign in to Claude</b> in the Lumacat chat. If the button is not there, restart Lumacat.</li>
+      </ol>
+      <p>Only using ChatGPT? Skip this and press <b>Sign in to ChatGPT</b> in the chat. If something goes wrong, see the <a href="https://code.claude.com/docs/en/troubleshoot-install">official install help</a>.</p>
+    </div>
   </section>
 
   <footer>
