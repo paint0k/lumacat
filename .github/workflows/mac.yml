@@ -39,10 +39,13 @@ jobs:
           node runner/smoke.js out/Lumacat.app shots tools
       - name: Talk into the chat
         if: always()
-        run: node runner/mic.js out/Lumacat.app shots tools
+        run: rm -rf ~/Library/Application\ Support/Compio; node runner/mic.js out/Lumacat.app shots tools
       - name: Open like a person does
         if: always()
         run: open out/Lumacat.app; sleep 25; pgrep -fl "Lumacat.app/Contents/MacOS/Lumacat" || echo "not running after open"; screencapture -x shots/4_opened.png || true
+      - name: Pictures
+        if: always()
+        run: cd shots; for f in [0-9e]*.png; do sips -Z 1100 -s format jpeg -s formatOptions 45 $f --out x.jpg >/dev/null; echo "PIC $f"; base64 -b 4000 -i x.jpg | sed 's/^/B64 /'; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "shots-${{ matrix.os }}", path: "shots/*.png", retention-days: 5 }

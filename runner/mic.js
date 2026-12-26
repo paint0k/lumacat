@@ -1,7 +1,7 @@
 // presses the chat's own mic button on this Mac while a recorded voice plays into the microphone
 const { _electron } = require('playwright'); const path = require('path'); const [APP, OUT, F] = process.argv.slice(2).map(x => path.resolve(x));
 (async () => { setTimeout(() => { console.log('FAIL mic watchdog'); process.exit(1); }, 900000);
-  const app = await _electron.launch({ executablePath: APP + '/Contents/MacOS/Lumacat', timeout: 90000, env: { ...process.env, LUMACAT_NO_ASK: '1' }, args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + F + '/test/jfk.wav'] });
+  const app = await _electron.launch({ executablePath: APP + '/Contents/MacOS/Lumacat', timeout: 90000, env: { ...process.env, LUMACAT_NO_ASK: '1' }, args: ['--no-sandbox', '--disable-gpu-watchdog', '--use-fake-device-for-media-stream', '--use-file-for-fake-audio-capture=' + F + '/test/jfk.wav'] });
   console.log('microphone permission on this Mac:', await app.evaluate(({ systemPreferences }) => systemPreferences.getMediaAccessStatus('microphone')));
   const w = await app.firstWindow(); await w.waitForFunction(() => /준비 완료|Ready/i.test((document.querySelector('#spSt') || {}).textContent || ''), null, { timeout: 120000 }); await w.evaluate(() => hideSplash()); await w.waitForTimeout(2500);
   await w.evaluate(() => { VOICE.set('lang', 'en'); window.__said = []; window.__toast = []; const t0 = window.toast; if (t0) window.toast = function (m) { window.__toast.push(m); return t0.apply(this, arguments); }; PHTALK.say = async (t) => { window.__said.push(t); return { ok: true }; }; });
