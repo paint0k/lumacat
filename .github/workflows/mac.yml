@@ -27,6 +27,7 @@ jobs:
     strategy: { fail-fast: false, matrix: { include: [ { os: macos-15-intel, arch: x64 }, { os: macos-15, arch: arm64 }, { os: macos-26, arch: arm64 } ] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
+    env: { GLARGS: "${{ matrix.arch == 'x64' && '--use-angle=gl --ignore-gpu-blocklist --disable-gpu-watchdog' || '--disable-gpu-watchdog' }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
