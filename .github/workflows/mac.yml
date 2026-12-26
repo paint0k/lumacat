@@ -13,7 +13,7 @@ jobs:
           - { arch: arm64, os: macos-15-intel }
           - { arch: x64, os: macos-15-intel }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 90
+    timeout-minutes: 60
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -24,15 +24,18 @@ jobs:
       - name: ffmpeg and speech
         if: steps.tools.outputs.cache-hit != 'true'
         run: |
-          brew install -q meson ninja nasm yasm pkgconf sevenzip 2>&1 | tail -2
+          # no brew here: it compiles everything itself on Intel Macs (30 minutes and more)
+          python3 -m venv $HOME/pv; $HOME/pv/bin/pip -q install meson ninja pkgconf; export PATH=$HOME/pv/bin:$PATH; which pkg-config || ln -s $(which pkgconf) $HOME/pv/bin/pkg-config
+          curl -fsSL --retry 3 -o n.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/macosx/nasm-2.16.03-macosx.zip; unzip -q n.zip; cp nasm-2.16.03/nasm $HOME/pv/bin/
+          nasm -v; meson --version; ninja --version; cmake --version | head -1; pkg-config --version
           bash runner/ffbuild.sh tools ${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}
       - uses: actions/cache/save@v4
         if: steps.tools.outputs.cache-hit != 'true'
         with: { path: tools, key: "tools-${{ matrix.arch }}-${{ hashFiles('runner/ffbuild.sh') }}" }
       - name: Models from the Windows release
         run: |
-          which 7zz || brew install -q sevenzip 2>&1 | tail -1
-          V=$(cat payload/VERSION); gh release download v$V -R ${{ github.repository }} -p "Lumacat-Setup-$V.zip" -D win; cd win; unzip -q *.zip; rm *.zip; 7zz x -y -oapp *.exe > /dev/null; rm *.exe; ls app
+          Z=$(which 7zz 7z 7za | head -1); echo $Z
+          V=$(cat payload/VERSION); gh release download v$V -R ${{ github.repository }} -p "Lumacat-Setup-$V.zip" -D win; cd win; unzip -q *.zip; rm *.zip; $Z x -y -oapp *.exe > /dev/null; rm *.exe; ls app
       - name: Put the app together
         run: bash runner/assemble.sh ${{ matrix.arch }} payload tools 'win/app/$_12_/resources'
       - name: Try it
