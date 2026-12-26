@@ -1,0 +1,38 @@
+Lumacat 사용권 계약 (EULA)
+Copyright (c) 2026 bluestar. All rights reserved.
+
+1. 사용 허락
+   Lumacat(이하 "프로그램")는 개인 및 상업 작업에 무료로 사용할 수 있습니다.
+
+2. 금지 사항 (저작권자의 서면 허락 없이)
+   - 프로그램의 재배포, 판매, 대여, 재라이선스
+   - 프로그램의 수정, 역컴파일, 리버스 엔지니어링 (관련 법이 허용하는 범위는 제외)
+   - 저작권 표시와 이 계약서의 삭제 또는 변경
+   - 프로그램이나 그 일부를 자신의 제작물인 것처럼 표시하는 행위
+
+3. 권리 귀속
+   프로그램과 그 코드, 디자인, 마스코트, 로고에 대한 모든 권리는 저작권자(bluestar)에게 있습니다.
+   사용자가 프로그램으로 만든 결과물(이미지, 영상, 스크립트)의 권리는 사용자에게 있습니다.
+
+4. 제3자 구성 요소
+   프로그램에 포함된 FFmpeg(LGPL), Electron(MIT), fflate(MIT), mp4-muxer(MIT),
+   Real-ESRGAN 모델(BSD-3-Clause) 등은 각자의 라이선스를 따릅니다.
+   자세한 내용은 같은 폴더의 THIRD-PARTY-NOTICES.txt 와 각 라이선스 파일을 보세요.
+
+5. 보증 없음
+   프로그램은 "있는 그대로" 제공되며, 저작권자는 사용으로 생긴 데이터 손실이나
+   손해에 대해 법이 허용하는 최대 범위에서 책임지지 않습니다.
+
+6. 설치하거나 사용하면 이 계약에 동의한 것으로 봅니다.
+
+----------------------------------------------------------------
+Lumacat End User License Agreement
+Copyright (c) 2026 bluestar. All rights reserved.
+Free to use for personal and commercial work. Redistribution, resale, modification,
+or removal of this notice requires written permission from the copyright holder.
+Third-party components remain under their own licenses (see THIRD-PARTY-NOTICES.txt).
+Lumacat is independent software, not affiliated with or endorsed by Foundry, Adobe,
+Blackmagic Design, Boris FX, Maxon, ABSoft (Neat Video) or any other company. Other
+programs' file formats (such as .nk) are supported for interoperability only. All product
+names and trademarks belong to their respective owners.
+Provided "as is", without warranty of any kind.

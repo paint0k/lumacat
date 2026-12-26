@@ -1,0 +1,48 @@
+name: Mac build
+on:
+  push:
+    branches: [mac-build]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, os: macos-15 }
+          - { arch: x64, os: macos-15-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: tools
+        with: { path: tools, key: "tools-${{ matrix.arch }}-${{ hashFiles('runner/ffbuild.sh') }}" }
+      - name: ffmpeg and speech
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          brew install -q meson ninja nasm yasm pkgconf sevenzip 2>&1 | tail -2
+          bash runner/ffbuild.sh tools
+      - name: Models from the Windows release
+        run: |
+          which 7zz || brew install -q sevenzip 2>&1 | tail -1
+          V=$(cat payload/VERSION); gh release download v$V -R ${{ github.repository }} -p "Lumacat-Setup-$V.zip" -D win; cd win; unzip -q *.zip; rm *.zip; 7zz x -y -oapp *.exe > /dev/null; rm *.exe; ls app
+      - name: Put the app together
+        run: bash runner/assemble.sh ${{ matrix.arch }} payload tools 'win/app/$_12_/resources'
+      - name: Try it
+        run: |
+          spctl --status || true; sw_vers; node runner/smoke.js out/Lumacat.app shots tools
+      - name: Disk image
+        if: always()
+        run: |
+          bash runner/dmg.sh ${{ matrix.arch }}
+          open out/Lumacat.app; sleep 25; pgrep -fl "Lumacat.app/Contents/MacOS/Lumacat" || echo "not running after open"; screencapture -x shots/4_opened.png || true; pkill -f "Lumacat.app/Contents/MacOS/Lumacat" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ matrix.arch }}", path: "shots/*.png", retention-days: 5 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "dmg-${{ matrix.arch }}", path: "out/*.dmg", retention-days: 5, compression-level: 0 }
