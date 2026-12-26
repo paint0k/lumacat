@@ -1,0 +1,34 @@
+name: Mac test on Apple chips
+on:
+  push:
+    branches: [mac-build]
+    paths: [run.txt]
+permissions: { contents: read, actions: read }
+jobs:
+  try:
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15, arch: arm64 }, { os: macos-26, arch: arm64 } ] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env: { GLARGS: "${{ matrix.arch == 'x64' && '--use-angle=gl --ignore-gpu-blocklist --disable-gpu-watchdog' || '--disable-gpu-watchdog' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh run download $(cat run.txt) -R ${{ github.repository }} -n app-${{ matrix.arch }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Start and try
+        run: |
+          mkdir -p out shots tools/test; ditto -x -k Lumacat-mac-${{ matrix.arch }}.zip out; sw_vers; codesign --verify --deep --strict --verbose=2 out/Lumacat.app && echo SIGNED || echo "SIGNATURE BAD"
+          for f in models/for-tests-ggml-base.bin samples/jfk.wav; do curl -fsSL --retry 3 -o tools/test/$(basename $f) https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/$f; done
+          out/Lumacat.app/Contents/Resources/ffmpeg/ffmpeg -version | head -1; npm init -y >/dev/null; npm i --silent playwright
+          node runner/smoke.js out/Lumacat.app shots tools
+      - name: Talk into the chat
+        if: always()
+        run: rm -rf ~/Library/Application\ Support/Compio; node runner/mic.js out/Lumacat.app shots tools
+      - name: Open like a person does
+        if: always()
+        run: open out/Lumacat.app; sleep 25; pgrep -fl "Lumacat.app/Contents/MacOS/Lumacat" || echo "not running after open"; screencapture -x shots/4_opened.png || true
+      - name: Pictures
+        if: always()
+        run: cd shots; for f in [0-9e]*.png; do sips -Z 1100 -s format jpeg -s formatOptions 45 $f --out x.jpg >/dev/null; echo "PIC $f"; base64 -b 4000 -i x.jpg | sed 's/^/B64 /'; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ matrix.os }}", path: "shots/*.png", retention-days: 5 }
