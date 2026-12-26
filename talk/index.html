@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' wss://*.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#11131a"><title>Lumacat</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>html,body{margin:0;height:100%;background:#11131a;color:#e8eaf2;font:17px/1.6 -apple-system,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}#m{padding:28vh 28px 0;text-align:center;white-space:pre-line}</style></head><body><div id="m"></div><script>
+// Lumacat on the phone, from anywhere. This page holds only the sealed line to the user's own PC; what you see after pairing comes from that PC.
+// The relay in between cannot read anything: ECDH + the secret from the QR code (it stays behind the #, no server gets it) → AES-256-GCM.
+(function(){
+const ko=/^ko/i.test(navigator.language||''),T=(k,e)=>ko?k:e,m=t=>{const d=document.getElementById('m');if(d)d.textContent=t};
+const te=new TextEncoder(),td=new TextDecoder(),C=crypto.subtle,cat=(...a)=>{let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);n=0;for(const x of a){o.set(x,n);n+=x.length}return o};
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const flate=async(u,f)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(f?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw'))).arrayBuffer());
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let link=get('lc.link'),pair=null;const h=/^#([a-f0-9]{32})~([\w-]{43})~([a-z0-9.:/-]+)$/i.exec(location.hash);
+if(h){history.replaceState(null,'',location.pathname);if(!link||link.room===h[1]||confirm(T('이 핸드폰을 다른 PC의 루마캣에 연결할까?','Connect this phone to the Lumacat of another PC?')))pair={room:h[1],key:h[2],relay:h[3]}}
+const lost=()=>m(T('PC 루마캣 채팅의 마이크 버튼을 누르고, 나온 QR을 핸드폰 카메라로 찍어줘.','Press the microphone button in the Lumacat chat on your PC and scan the QR code with this phone.'));
+if(!pair&&!link)return lost();
+let ws=null,line=null,es=null,n=0,wait=new Map(),up=[],tries=0,timer=0,shown=false,beat=0,heard=0;
+const iv=n=>{const b=new Uint8Array(12);new DataView(b.buffer).setBigUint64(4,BigInt(n));return b};
+const kind=()=>{const u=navigator.userAgent;return/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?((navigator.userAgentData&&navigator.userAgentData.model)||'Android'):'Phone'};
+function down(why){const w=ws;ws=null;line=null;clearInterval(beat);if(w){w.onclose=w.onmessage=w.onerror=null;try{w.close()}catch(e){}}
+ for(const[i,p]of wait)if(p.again&&!p.twice){p.twice=1;up.push(()=>line.send({i,o:p.o}))}else if(p.sent){wait.delete(i);p.no(new Error(T('연결이 끊겼어','Connection lost')))}
+ if(es){es.readyState=0;es.onerror&&es.onerror()}if(why)return;tries++;if(!shown&&tries>1)m(T('PC를 찾는 중…\n회사 PC와 루마캣이 켜져 있어야 해.','Looking for your PC…\nThe PC and Lumacat must be on.'));clearTimeout(timer);timer=setTimeout(open,Math.min(15000,300*2**Math.min(tries,6)))}
+function gone(t){localStorage.removeItem('lc.link');localStorage.removeItem('lc.page');link=pair=null;clearTimeout(timer);if(shown)location.reload();else t?m(t):lost()}
+async function open(){clearTimeout(timer);if(ws)return;const L=pair||link;if(!L)return;const base=/^wss?:/.test(L.relay)?L.relay:'wss://'+L.relay;let w;try{w=ws=new WebSocket(base+'/c/'+L.room)}catch(e){ws=null;return down()}w.binaryType='arraybuffer';heard=Date.now();
+ const key=un(L.key),id=[...new Uint8Array(await C.digest('SHA-256',cat(te.encode('lumacat id'),key)))].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
+ const kp=await C.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']),pub=new Uint8Array(await C.exportKey('raw',kp.publicKey)),rnd=crypto.getRandomValues(new Uint8Array(16));if(ws!==w)return;
+ const hello=()=>w.send(cat([1],te.encode(JSON.stringify({pair:pair?1:0,id,e:b64(pub),n:b64(rnd)}))));if(w.readyState===1)hello();else w.onopen=hello;
+ let q=Promise.resolve();const late=setTimeout(()=>{if(ws===w&&!line)down()},12000);w.onclose=()=>{clearTimeout(late);q.then(()=>{if(ws===w)down()})};
+ w.onmessage=e=>{heard=Date.now();if(typeof e.data==='string')return;const b=new Uint8Array(e.data);q=q.then(()=>take(b)).catch(()=>{if(ws===w)down()})};
+ let kin,kout,ns=0,nr=0,got=[],sq=Promise.resolve();
+ async function take(b){if(ws!==w)return;if(b[0]===4){const t=td.decode(b.subarray(1)),was=pair;pair=null;down(1);if(was&&link){tries=0;return open()}return gone(t==='expired'?T('QR이 만료됐거나 이미 쓰였어.\nPC 루마캣의 마이크 버튼에서 새 QR을 띄워줘.','This QR code has expired or was already used.\nOpen a new one with the microphone button in Lumacat.'):'')}
+  if(b[0]===2){const o=JSON.parse(td.decode(b.subarray(1))),hp=un(o.e),sh=new Uint8Array(await C.deriveBits({name:'ECDH',public:await C.importKey('raw',hp,{name:'ECDH',namedCurve:'P-256'},false,[])},kp.privateKey,256));
+   const salt=await C.digest('SHA-256',cat(pub,hp,rnd,un(o.n),te.encode(id))),ikm=await C.importKey('raw',cat(sh,key),'HKDF',false,['deriveKey']),k=(i,u)=>C.deriveKey({name:'HKDF',hash:'SHA-256',salt,info:te.encode('lumacat link 1 '+i)},ikm,{name:'AES-GCM',length:256},false,[u]);
+   kout=await k('c2h','encrypt');kin=await k('h2c','decrypt');clearTimeout(late);
+   const send=o=>{sq=sq.then(async()=>{const z=await flate(te.encode(JSON.stringify(o)),1);for(let i=0;i===0||i<z.length;i+=204800){const c=await C.encrypt({name:'AES-GCM',iv:iv(ns++)},kout,cat([i+204800>=z.length?1:0],z.subarray(i,i+204800)));if(ws===w)w.send(cat([3],new Uint8Array(c)))}}).catch(()=>{if(ws===w)down()});return sq};
+   if(pair)send({pair:1,name:kind()});else ready(send);take.send=send;return}
+  if(b[0]!==3||!kin)return;const p=new Uint8Array(await C.decrypt({name:'AES-GCM',iv:iv(nr++)},kin,b.subarray(1)));got.push(p.subarray(1));if(!p[0])return;const z=cat(...got);got=[];msg(JSON.parse(td.decode(await flate(z,0))),take.send)}
+ function ready(send){line={send};tries=0;clearInterval(beat);beat=setInterval(()=>{if(Date.now()-heard>50000)return down();if(!document.hidden)try{w.send('ping')}catch(e){}},20000);const c=get('lc.page');send({page:c?c.v:'?'});for(const f of up.splice(0))f();if(es)es.go()}
+ function msg(o,send){if(o.key&&pair){link={room:pair.room,relay:pair.relay,key:o.key};put('lc.link',link);localStorage.removeItem('lc.page');pair=null;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}/* from here on this phone's own key */return ready(send)}
+  if(o.page){if(o.html){const old=shown;put('lc.page',{v:o.page,html:o.html});if(old){if(!document.hidden&&LCT.fresh&&performance.now()<20000)location.reload();return}show(o.html)}else if(!shown)show(get('lc.page').html);return}
+  if(o.ev){if(!es)return;const s=o.ev;s.msgs=es.old.slice(o.cut,o.cut+o.same).concat(s.msgs||[]);es.old=s.msgs;es.onmessage&&es.onmessage({data:JSON.stringify(s)});return}
+  const p=wait.get(o.i);if(p){wait.delete(o.i);o.e?p.no(new Error(o.e)):p.ok(o.r)}}}
+const LCT=window.LCT={inst:null,fresh:true,
+ api:o=>new Promise((ok,no)=>{const i=++n,p={ok,no,o,again:/^(hello|hear|warm|draft|past|open)$/.test(o.op),sent:false};wait.set(i,p);const go=()=>{if(wait.has(i)){p.sent=true;line.send({i,o})}};
+  if(line)go();else{up.push(go);if(!ws)open();setTimeout(()=>{if(!p.sent&&wait.delete(i))no(new Error(T('PC랑 연결이 안 돼','No connection to the PC')))},15000)}}),
+ ES:function(chat){const me=this;es=me;me.readyState=0;me.old=[];me.go=()=>{me.old=[];line.send({es:chat});me.readyState=1;setTimeout(()=>me.onopen&&me.onopen(),0)};me.close=()=>{if(es===me)es=null;me.readyState=2};if(line)me.go()}};
+function show(html){shown=true;document.open();document.write(html);document.close();hooks()}
+const back=()=>{if(document.hidden)return;if(ws&&line&&Date.now()-heard>25000)down();else if(!ws){tries=0;open()}};
+function hooks(){addEventListener('beforeinstallprompt',e=>{LCT.inst=e});document.addEventListener('visibilitychange',back);addEventListener('online',()=>{if(ws)down();tries=0;open()})}
+hooks();m(T('연결 중…','Connecting…'));open();const c=get('lc.page');if(c&&!pair)setTimeout(()=>{if(!shown)show(c.html)},0);/* after this page is read to its end, or both would show */
+})();
+</script></body></html>
