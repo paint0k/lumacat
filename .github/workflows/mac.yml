@@ -1,7 +1,7 @@
 name: Mac build
 on:
   push:
-    branches: [mac-build]
+    branches: [mac-build-arm]
 permissions:
   contents: write
 jobs:
@@ -10,8 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { arch: arm64, os: macos-14 }
           - { arch: arm64, os: macos-15 }
-          - { arch: x64, os: macos-15-intel }
+          - { arch: arm64, os: macos-26 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env:
@@ -49,32 +50,10 @@ jobs:
           open out/Lumacat.app; sleep 25; pgrep -fl "Lumacat.app/Contents/MacOS/Lumacat" || echo "not running after open"; screencapture -x shots/4_opened.png || true; pkill -f "Lumacat.app/Contents/MacOS/Lumacat" || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "shots-${{ matrix.arch }}", path: "shots/*.png", retention-days: 5 }
+        with: { name: "shots-${{ matrix.arch }}-${{ matrix.os }}", path: "shots/*.png", retention-days: 5 }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "dmg-${{ matrix.arch }}", path: "out/*.dmg", retention-days: 5, compression-level: 0 }
+        with: { name: "dmg-${{ matrix.arch }}-${{ matrix.os }}", path: "out/*.dmg", retention-days: 5, compression-level: 0 }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "app-${{ matrix.arch }}", path: "out/app.tgz", retention-days: 2, compression-level: 0 }
-  wrap:
-    needs: build
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: app-arm64 }
-      - run: |
-          curl -fsSL https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components 1
-          tar xzf app.tgz; python3 runner/wrap.py Lumacat.app runner/stub WrapTest app.lumacat.wraptest payload/Lumacat.icns ./rcodesign w | tail -3; tar czf w.tgz w
-      - uses: actions/upload-artifact@v4
-        with: { name: wrapped, path: w.tgz, retention-days: 1, compression-level: 0 }
-  wraptry:
-    needs: wrap
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: wrapped }
-      - run: |
-          tar xzf w.tgz; codesign --verify --deep --strict --verbose=2 w/WrapTest.app 2>&1 | tail -3 || true; npm init -y >/dev/null; npm i --silent playwright; node runner/wraptry.js
+        with: { name: "app-${{ matrix.arch }}-${{ matrix.os }}", path: "out/app.tgz", retention-days: 2, compression-level: 0 }
