@@ -4,6 +4,7 @@
 2. 응용 프로그램 폴더에서 Lumacat을 두 번 눌러. "열 수 없음" 같은 경고가 나오면 [완료]를 눌러. (휴지통으로 옮기기는 누르지 마)
 3. 왼쪽 위 사과 메뉴 > 시스템 설정 > 개인정보 보호 및 보안을 열고, 맨 아래로 내려가서 Lumacat 옆의 [그래도 열기]를 눌러.
 4. 맥 암호나 지문을 넣고 [그래도 열기]를 한 번 더 눌러. 다음부터는 그냥 열려.
+5. 맥이 문서 폴더, 바탕화면, 마이크를 써도 되냐고 물으면 [허용]을 눌러. 프로젝트는 문서 > Lumacat > Projects에 저장돼.
 
 경고가 나오는 이유: 아직 애플에 등록하지 않은 시험판이라서 그래.
 
@@ -15,5 +16,6 @@ Lumacat for Mac, test version: how to open it the first time
 2. Double-click Lumacat in Applications. When macOS says it can't be opened, press Done (not Move to Trash).
 3. Open Apple menu > System Settings > Privacy & Security, scroll to the bottom and press Open Anyway next to Lumacat.
 4. Enter your Mac password and press Open Anyway once more. After that it opens normally.
+5. When macOS asks about the Documents folder, the desktop or the microphone, press Allow. Projects are saved in Documents > Lumacat > Projects.
 
 Why the warning: this test version is not registered with Apple yet.
