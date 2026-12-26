@@ -6,105 +6,64 @@ permissions:
   contents: write
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { arch: arm64, os: macos-15-intel }
-          - { arch: x64, os: macos-15-intel }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
-    env:
-      GH_TOKEN: ${{ github.token }}
+    strategy: { fail-fast: false, matrix: { arch: [arm64, x64] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}", CONDA_OVERRIDE_OSX: "12.0" }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
-        id: tools
-        with: { path: tools, key: "tools-${{ matrix.arch }}-${{ hashFiles('runner/ffbuild.sh') }}" }
-      - name: ffmpeg and speech
-        if: steps.tools.outputs.cache-hit != 'true'
+      - name: Programs
         run: |
-          # no brew here: it compiles everything itself on Intel Macs (30 minutes and more)
-          python3 -m venv $HOME/pv; $HOME/pv/bin/pip -q install meson ninja pkgconf; export PATH=$HOME/pv/bin:$PATH; which pkg-config || ln -s $(which pkgconf) $HOME/pv/bin/pkg-config
-          curl -fsSL --retry 3 -o n.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/macosx/nasm-2.16.03-macosx.zip; unzip -q n.zip; cp nasm-2.16.03/nasm $HOME/pv/bin/
-          nasm -v; meson --version; ninja --version; cmake --version | head -1; pkg-config --version
-          bash runner/ffbuild.sh tools ${{ matrix.arch == 'x64' && 'x86_64' || 'arm64' }}
-      - uses: actions/cache/save@v4
-        if: steps.tools.outputs.cache-hit != 'true'
-        with: { path: tools, key: "tools-${{ matrix.arch }}-${{ hashFiles('runner/ffbuild.sh') }}" }
-      - name: Models from the Windows release
-        run: |
-          Z=$(which 7zz 7z 7za | head -1); echo $Z
-          V=$(cat payload/VERSION); gh release download v$V -R ${{ github.repository }} -p "Lumacat-Setup-$V.zip" -D win; cd win; unzip -q *.zip; rm *.zip; $Z x -y -oapp *.exe > /dev/null; rm *.exe; ls app
-      - name: Put the app together
-        run: bash runner/assemble.sh ${{ matrix.arch }} payload tools 'win/app/$_12_/resources'
-      - name: Try it
-        if: matrix.arch == 'x64'
-        run: |
-          spctl --status || true; sw_vers; node runner/smoke.js out/Lumacat.app shots tools
-      - name: Talk into the chat
-        if: always() && matrix.arch == 'x64'
-        run: node runner/mic.js out/Lumacat.app shots tools
-      - name: Disk image
-        if: always()
-        run: |
-          bash runner/dmg.sh ${{ matrix.arch }}
-          tar czf out/app.tgz -C out Lumacat.app
-          [ ${{ matrix.arch }} = x64 ] || exit 0
-          open out/Lumacat.app; sleep 25; pgrep -fl "Lumacat.app/Contents/MacOS/Lumacat" || echo "not running after open"; screencapture -x shots/4_opened.png || true; pkill -f "Lumacat.app/Contents/MacOS/Lumacat" || true
+          curl -fsSL --retry 3 https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components 1
+          curl -fsSL --retry 3 -o mm https://github.com/mamba-org/micromamba-releases/releases/latest/download/micromamba-linux-64; chmod +x mm; pip -q install macholib
+          P=osx-arm64; [ ${{ matrix.arch }} = x64 ] && P=osx-64; ./mm create -y -q -r $PWD/root -p $PWD/env --platform $P -f linux/${{ matrix.arch }}.lock | tail -2
+          V=$(cat payload/VERSION); gh release download v$V -R ${{ github.repository }} -p "Lumacat-Setup-$V.zip" -D win; cd win; unzip -q *.zip; rm *.zip; 7z x -y -oapp *.exe '$_12_/resources/models' > /dev/null; rm *.exe; du -sh app/*/resources/models
+      - run: RCODESIGN=$PWD/rcodesign bash linux/build.sh ${{ matrix.arch }} payload env 'win/app/$_12_/resources/models' out; sha256sum out/*.zip
       - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "shots-${{ matrix.arch }}", path: "shots/*.png", retention-days: 5 }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "dmg-${{ matrix.arch }}", path: "out/*.dmg", retention-days: 5, compression-level: 0 }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "app-${{ matrix.arch }}", path: "out/app.tgz", retention-days: 2, compression-level: 0 }
-      - uses: actions/upload-artifact@v4
-        if: matrix.arch == 'arm64'
-        with: { name: "testfiles", path: "tools/test", retention-days: 2 }
-  try-arm64:
+        with: { name: "app-${{ matrix.arch }}", path: "out/*.zip", retention-days: 5, compression-level: 0 }
+  try:
     needs: build
     if: always()
-    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-26] } }
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15-intel, arch: x64 }, { os: macos-15, arch: arm64 }, { os: macos-26, arch: arm64 } ] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: app-arm64 }
-      - uses: actions/download-artifact@v4
-        with: { name: testfiles, path: tools/test }
-      - run: |
-          mkdir -p out shots; tar xzf app.tgz -C out; codesign --verify --deep --strict out/Lumacat.app && echo SIGNED; npm init -y >/dev/null; npm i --silent playwright
-          sw_vers; node runner/smoke.js out/Lumacat.app shots tools
-      - if: always()
+        with: { name: "app-${{ matrix.arch }}" }
+      - name: Start and try
+        run: |
+          mkdir -p out shots tools/test; ditto -x -k Lumacat-mac-${{ matrix.arch }}.zip out; sw_vers; codesign --verify --deep --strict --verbose=2 out/Lumacat.app && echo SIGNED || echo "SIGNATURE BAD"
+          for f in models/for-tests-ggml-base.bin samples/jfk.wav; do curl -fsSL --retry 3 -o tools/test/$(basename $f) https://raw.githubusercontent.com/ggml-org/whisper.cpp/v1.9.6/$f; done
+          out/Lumacat.app/Contents/Resources/ffmpeg/ffmpeg -version | head -1; npm init -y >/dev/null; npm i --silent playwright
+          node runner/smoke.js out/Lumacat.app shots tools
+      - name: Talk into the chat
+        if: always()
         run: node runner/mic.js out/Lumacat.app shots tools
-      - if: always()
+      - name: Open like a person does
+        if: always()
         run: open out/Lumacat.app; sleep 25; pgrep -fl "Lumacat.app/Contents/MacOS/Lumacat" || echo "not running after open"; screencapture -x shots/4_opened.png || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "shots-arm64-${{ matrix.os }}", path: "shots/*.png", retention-days: 5 }
+        with: { name: "shots-${{ matrix.os }}", path: "shots/*.png", retention-days: 5 }
   wrap:
     needs: build
-    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: app-arm64 }
+        with: { name: app-x64 }
       - run: |
           curl -fsSL https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components 1
-          tar xzf app.tgz; python3 runner/wrap.py Lumacat.app runner/stub WrapTest app.lumacat.wraptest payload/Lumacat.icns ./rcodesign w | tail -3; tar czf w.tgz w
+          unzip -q Lumacat-mac-x64.zip; python3 runner/wrap.py Lumacat.app runner/stub WrapTest app.lumacat.wraptest payload/Lumacat.icns ./rcodesign w | tail -3; tar czf w.tgz w
       - uses: actions/upload-artifact@v4
         with: { name: wrapped, path: w.tgz, retention-days: 1, compression-level: 0 }
   wraptry:
     needs: wrap
-    runs-on: macos-15
+    runs-on: macos-15-intel
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: wrapped }
-      - run: |
-          tar xzf w.tgz; codesign --verify --deep --strict --verbose=2 w/WrapTest.app 2>&1 | tail -3 || true; npm init -y >/dev/null; npm i --silent playwright; node runner/wraptry.js
+      - run: tar xzf w.tgz; codesign --verify --deep --strict --verbose=2 w/WrapTest.app 2>&1 | tail -3 || true; npm init -y >/dev/null; npm i --silent playwright; node runner/wraptry.js
