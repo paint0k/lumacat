@@ -124,6 +124,11 @@ kbd { display: inline-block; justify-self: start; font: 600 14px/1 var(--mono); 
 .write { border-top: 1px solid var(--line); padding-block: 56px; display: grid; gap: 18px; justify-items: start; }
 .write .node { font: 600 15px/1 var(--mono); }
 .write h2 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); letter-spacing: -.03em; margin: 0; }
+.macbox { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); max-width: 72ch; }
+.macbox h3 { margin: 0 0 12px; font: 600 16px/1.4 var(--body); }
+.macbox ol { margin: 14px 0 12px; padding-left: 20px; }
+.macbox li { margin: 6px 0; line-height: 1.6; }
+.macbox p { margin: 12px 0 0; }
 .req { font-size: 14px; color: var(--mute); max-width: 60ch; }
 footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 13px/1.6 var(--mono); color: var(--mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
@@ -196,6 +201,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     <p class="lede">Ask for what you want, draw on the picture to fix it, and find every result in one place. A free compositing studio where Claude works with you on a real node engine.</p>
     <div class="cta">
       <a class="btn pri" href="https://github.com/paint0k/lumacat/releases/download/v5.0.7/Lumacat-Setup-5.0.7.zip">Download for Windows · v5.0.7</a>
+      <a class="btn" href="#mac">Download for Mac · test version</a>
     </div>
     <div class="meta">Free · output up to 1280×720, Blender and Houdini links are Pro · Windows 10/11 64-bit · English / 한국어</div>
     <figure class="shot" style="margin:28px 0 0"><img src="../img/en/hero.jpg" width="1800" height="1012" alt="Lumacat: node graph, viewer and Comp Chat on the right"></figure>
@@ -321,6 +327,19 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
     </div>
     <p class="req pro-offer"><b>Need 4K or higher?</b> The first 100 people get a free 5-month Pro key (valid until 31 May 2027). Email <a href="mailto:hello@lumacatapp.com?subject=Lumacat%20Pro%20key%20request">hello@lumacatapp.com</a> with your name and what you'll use it for.</p>
     <p class="req">Recommended: Windows 10/11 64-bit, a graphics card with 8 GB+ VRAM, 16 GB+ memory.</p>
+    <div class="macbox" id="mac">
+      <h3>The Mac version is a test version</h3>
+      <div class="cta">
+        <a class="btn" href="https://github.com/paint0k/lumacat/releases/download/mac-beta/Lumacat-mac-arm64.zip">Download the Mac test version</a>
+      </div>
+      <p class="req">For Macs with an Apple chip (M1 or later) only. Check it in the Apple menu → About This Mac.</p>
+      <ol>
+        <li>In Downloads, double-click the file to unpack it (Safari does this by itself), then drag the Lumacat icon to the Applications folder.</li>
+        <li>Open Lumacat once. When macOS says it could not verify the app, press Done.</li>
+        <li>Go to System Settings → Privacy & Security, scroll to the bottom, press Open Anyway next to Lumacat and enter your Mac password. You only do this once.</li>
+      </ol>
+      <p class="req">macOS shows this because the test version is not registered with Apple yet. It has not been tried on many Macs, so keep a copy of important work. macOS 12 or later. New versions come through the update button in the app.</p>
+    </div>
     <div class="setup" id="setup">
       <h3>Turning on the chat, once per PC</h3>
       <p>The chat runs on your own Claude or ChatGPT subscription. For Claude, install Claude Code once on each PC. It needs a paid plan such as Pro or Max.</p>
