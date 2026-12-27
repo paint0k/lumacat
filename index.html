@@ -172,6 +172,14 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
 .setup .cmd { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: stretch; }
 .setup code { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font: 500 14px/1.5 var(--mono); background: #0e1013; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; user-select: all; }
 .setup .cmd .btn { padding: 9px 16px; font-size: 14px; }
+
+/* StandDeck, the small second program */
+.sd { border-top: 1px solid var(--line); padding-block: 56px; display: grid; gap: 22px; }
+.sd-h { display: flex; gap: 18px; align-items: center; } .sd-h img { width: 72px; height: 72px; }
+.sd h2 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); letter-spacing: -.03em; margin: 0; }
+.sd .lede { color: var(--mute); font-size: 18px; max-width: 52ch; margin: 0; }
+.sd-k { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 32px; font-size: 15px; }
+.sd-k b { display: block; margin-bottom: 4px; } .sd-k span { color: var(--mute); }
 </style>
 </head>
 <body>
@@ -179,7 +187,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
   <header class="top">
     <div class="logo">lumacat<i>.</i></div>
     <nav aria-label="페이지 안 이동">
-      <a href="#talk">말로 시켜</a><a href="#review">그려서 고쳐</a><a href="#desks">여러 샷</a><a href="#check">확인까지</a><a href="#files">파일 정리</a><a href="#anywhere">어디서든</a><a href="#engine">엔진</a><a href="#download">다운로드</a>
+      <a href="#talk">말로 시켜</a><a href="#review">그려서 고쳐</a><a href="#desks">여러 샷</a><a href="#check">확인까지</a><a href="#files">파일 정리</a><a href="#anywhere">어디서든</a><a href="#engine">엔진</a><a href="#download">다운로드</a><a href="#standdeck">StandDeck</a>
     </nav>
     <a class="lang" href="/en/" lang="en" onclick="try{localStorage.setItem('lc.lang','en')}catch(e){}">English</a>
   </header>
@@ -323,6 +331,31 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
         <li>설치가 끝나면 루마캣 채팅창에서 <b>클로드 로그인</b> 버튼을 누르세요. 버튼이 안 보이면 루마캣을 껐다 켜세요.</li>
       </ol>
       <p>ChatGPT로만 쓰실 거면 이 설치는 필요 없어요. 채팅창에서 <b>챗GPT 로그인</b>을 누르시면 돼요. 막히면 <a href="https://code.claude.com/docs/en/troubleshoot-install">공식 설치 도움말</a>을 봐 주세요.</p>
+    </div>
+  </section>
+
+  <section class="sd" id="standdeck">
+    <div class="sd-h"><img src="/img/standdeck.svg" alt=""><h2>StandDeck</h2></div>
+    <p class="lede">열어둔 창이 화면 왼쪽에 기울어진 작은 그림으로 늘 떠 있어요. 누르면 바로 그 창으로 가요. 루마캣과 따로 쓰는 작은 무료 윈도우 프로그램이에요.</p>
+    <figure class="shot" style="margin:0"><img src="/img/standdeck.jpg" width="1600" height="900" loading="lazy" alt="왼쪽에 기울어진 창 그림 다섯 개가 떠 있는 화면"></figure>
+    <div class="sd-k">
+      <div><b>눌러서 바꾸기</b><span>고른 창만 남고 나머지는 접혀요. 새 창을 열어도 마찬가지예요. 메뉴에서 끌 수 있어요.</span></div>
+      <div><b>배경 흐리게</b><span>창이 떠 있는 동안 바탕화면과 아이콘이 부드럽게 흐려지고, 창을 다 내리면 다시 또렷해져요.</span></div>
+      <div><b>Size와 Blur</b><span>작업 표시줄 안의 슬라이더로 그림 크기와 흐린 정도를 바꿔요.</span></div>
+      <div><b>바로 닫기</b><span>그림 오른쪽 위로 마우스를 가져가면 X가 나와요.</span></div>
+      <div><b>Alt + ↑ ↓</b><span>빛나는 테두리를 옮기고 Alt를 놓으면 그 창이 열려요.</span></div>
+      <div><b>Alt + `</b><span>스탠드덱을 숨기고 다시 꺼내요.</span></div>
+    </div>
+    <div class="cta"><a class="btn pri" href="/download/StandDeck.exe" download>Windows용 StandDeck 받기 · v1.6.2</a><span class="meta">Windows 11 64비트. 설치 없이 파일 하나로 실행돼요.</span></div>
+    <div class="setup">
+      <h3>처음 켤 때, 끌 때, 지울 때</h3>
+      <ol>
+        <li>받은 StandDeck.exe를 계속 둘 폴더로 옮긴 다음 실행하세요.</li>
+        <li>처음 켜면 Windows가 <b>"Windows의 PC 보호"</b> 창을 띄울 수 있어요. 아직 서명이 없는 새 프로그램이라서 그래요. 이 홈페이지에서 받은 파일이 맞으면 <b>추가 정보</b>, <b>실행</b>을 차례로 누르세요.</li>
+        <li>끌 때는 스탠드덱을 우클릭하고 <b>StandDeck 끄기</b>를 누르세요. 모니터 옮기기, 윈도우 켤 때 자동으로 켜기도 이 메뉴에 있어요.</li>
+        <li>지울 때는 메뉴에서 자동으로 켜기를 풀고 끈 다음, StandDeck.exe와 시작 메뉴의 StandDeck을 지우면 돼요.</li>
+      </ol>
+      <p>창 그림은 껐다 켜도 보이도록 내 PC에만 암호화해서 저장하고, 그 창을 닫으면 지워요. 인터넷으로는 아무것도 보내지 않아요.</p>
     </div>
   </section>
 

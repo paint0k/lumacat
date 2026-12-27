@@ -171,6 +171,14 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
 .setup .cmd { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: stretch; }
 .setup code { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font: 500 14px/1.5 var(--mono); background: #0e1013; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; user-select: all; }
 .setup .cmd .btn { padding: 9px 16px; font-size: 14px; }
+
+/* StandDeck, the small second program */
+.sd { border-top: 1px solid var(--line); padding-block: 56px; display: grid; gap: 22px; }
+.sd-h { display: flex; gap: 18px; align-items: center; } .sd-h img { width: 72px; height: 72px; }
+.sd h2 { font: 800 clamp(30px, 4.6vw, 52px)/1.05 var(--display); letter-spacing: -.03em; margin: 0; }
+.sd .lede { color: var(--mute); font-size: 18px; max-width: 52ch; margin: 0; }
+.sd-k { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 32px; font-size: 15px; }
+.sd-k b { display: block; margin-bottom: 4px; } .sd-k span { color: var(--mute); }
 </style>
 </head>
 <body>
@@ -178,7 +186,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
   <header class="top">
     <div class="logo">lumacat<i>.</i></div>
     <nav aria-label="On this page">
-      <a href="#talk">Ask</a><a href="#review">Draw</a><a href="#desks">Many shots</a><a href="#check">Checked</a><a href="#files">Files</a><a href="#anywhere">Anywhere</a><a href="#engine">Engine</a><a href="#download">Download</a>
+      <a href="#talk">Ask</a><a href="#review">Draw</a><a href="#desks">Many shots</a><a href="#check">Checked</a><a href="#files">Files</a><a href="#anywhere">Anywhere</a><a href="#engine">Engine</a><a href="#download">Download</a><a href="#standdeck">StandDeck</a>
     </nav>
     <a class="lang" href="/" lang="ko" onclick="try{localStorage.setItem('lc.lang','ko')}catch(e){}">한국어</a>
   </header>
@@ -322,6 +330,31 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
         <li>When it finishes, press <b>Sign in to Claude</b> in the Lumacat chat. If the button is not there, restart Lumacat.</li>
       </ol>
       <p>Only using ChatGPT? Skip this and press <b>Sign in to ChatGPT</b> in the chat. If something goes wrong, see the <a href="https://code.claude.com/docs/en/troubleshoot-install">official install help</a>.</p>
+    </div>
+  </section>
+
+  <section class="sd" id="standdeck">
+    <div class="sd-h"><img src="/img/standdeck.svg" alt=""><h2>StandDeck</h2></div>
+    <p class="lede">Your open windows stay on the left edge as small tilted pictures. Click one and you are there. A small free Windows program, separate from Lumacat.</p>
+    <figure class="shot" style="margin:0"><img src="/img/standdeck.jpg" width="1600" height="900" loading="lazy" alt="Five tilted window pictures on the left edge of a desktop"></figure>
+    <div class="sd-k">
+      <div><b>Click to switch</b><span>The window you pick stays, the others fold away. The same goes for a window you just opened. You can turn this off in the menu.</span></div>
+      <div><b>Soft background</b><span>While a window is open, the desktop and its icons blur gently. Fold everything and they are sharp again.</span></div>
+      <div><b>Size and Blur</b><span>Two sliders inside the taskbar set the size of the pictures and the amount of blur.</span></div>
+      <div><b>Close from there</b><span>Move the mouse to the top right of a picture and an X appears.</span></div>
+      <div><b>Alt + ↑ ↓</b><span>Move the glowing rim, let go of Alt, and that window opens.</span></div>
+      <div><b>Alt + `</b><span>Hide StandDeck and bring it back.</span></div>
+    </div>
+    <div class="cta"><a class="btn pri" href="/download/StandDeck.exe" download>Download StandDeck for Windows · v1.6.2</a><span class="meta">Windows 11 64-bit. One file, no installer.</span></div>
+    <div class="setup">
+      <h3>First start, quitting, removing</h3>
+      <ol>
+        <li>Move StandDeck.exe to the folder where you want to keep it, then start it.</li>
+        <li>On first start Windows may show <b>"Windows protected your PC"</b>, because this new program is not signed yet. If you downloaded it from this site, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>To quit, right-click StandDeck and choose <b>Quit StandDeck</b>. Moving it to another monitor and starting it with Windows are in the same menu.</li>
+        <li>To remove it, turn off starting with Windows in the menu, quit, then delete StandDeck.exe and StandDeck in the Start menu.</li>
+      </ol>
+      <p>Pictures of your windows are kept on your own PC only, encrypted, so that they are there after a restart, and deleted when the window closes. Nothing is sent over the internet.</p>
     </div>
   </section>
 
