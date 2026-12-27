@@ -1,0 +1,19 @@
+name: Mac release
+on:
+  push:
+    branches: [mac-release]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+      # updater.js on Macs reads THIS release: tag mac-beta for good, title = "Lumacat <build> …" with the build of mac-build.txt, file Lumacat-mac-arm64.zip, news in notes.md after a line "<build>:"
+      - run: |
+          set -e; cat parts/Lumacat-mac-arm64.zip.part* > Lumacat-mac-arm64.zip; sha256sum -c parts/sha256.txt; unzip -tq Lumacat-mac-arm64.zip
+          B=$(unzip -p Lumacat-mac-arm64.zip Lumacat.app/Contents/Resources/mac-build.txt); grep -qw -- "$B" title.txt || { echo "title.txt does not say $B"; exit 1; }
+          if gh release view mac-beta -R $R >/dev/null 2>&1; then gh release upload mac-beta -R $R --clobber Lumacat-mac-arm64.zip; gh release edit mac-beta -R $R --title "$(cat title.txt)" --notes-file notes.md --prerelease --latest=false
+          else gh release create mac-beta -R $R --target main --title "$(cat title.txt)" --notes-file notes.md --prerelease --latest=false Lumacat-mac-arm64.zip; fi
+          gh release view mac-beta -R $R --json assets,isPrerelease -q '.isPrerelease, (.assets[]|[.name,.size]|@tsv)'
