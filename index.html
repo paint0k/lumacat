@@ -178,6 +178,22 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
 .setup code { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font: 500 14px/1.5 var(--mono); background: #0e1013; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; user-select: all; }
 .setup .cmd .btn { padding: 9px 16px; font-size: 14px; }
 
+/* Edit Box: one node, three looks */
+.ebox { border-top: 1px solid var(--line); padding-block: 48px; }
+.ebox h2 { font: 800 clamp(28px, 4vw, 46px)/1.12 var(--display); letter-spacing: -.025em; margin: 14px 0 12px; text-wrap: balance; }
+.ebox .lede { color: var(--mute); font-size: 17px; max-width: 62ch; margin: 0 0 24px; }
+.ebox .strip { margin: 0 0 30px; } .ebox .node.eb { background: #a97bf5; }
+.eb3 { display: grid; grid-template-columns: 357fr 427fr 357fr; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.eb3 .shot { margin: 0 0 14px; }
+.eb3 b { display: block; font-size: 18px; margin-bottom: 4px; }
+.eb3 b i { font: 600 13px/1 var(--mono); color: #b48cf8; margin-right: 8px; }
+.eb3 span { color: var(--mute); font-size: 15px; display: block; }
+.ebox .also { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+.ebox .also li { padding-left: 18px; position: relative; }
+.ebox .also li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 2px; background: var(--wire); }
+@media (max-width: 760px) { .eb3 { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+.ebox kbd { padding: 4px 8px; border-bottom-width: 2px; font-size: 13px; }
 /* StandDeck, the small second program */
 .sd { border-top: 1px solid var(--line); padding-block: 56px; display: grid; gap: 22px; }
 .sd-h { display: flex; gap: 18px; align-items: center; } .sd-h img { width: 72px; height: 72px; }
@@ -192,7 +208,7 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
   <header class="top">
     <div class="logo">lumacat<i>.</i></div>
     <nav aria-label="페이지 안 이동">
-      <a href="#talk">말로 시켜</a><a href="#review">그려서 고쳐</a><a href="#desks">여러 샷</a><a href="#check">확인까지</a><a href="#files">파일 정리</a><a href="#anywhere">어디서든</a><a href="#engine">엔진</a><a href="#download">다운로드</a><a href="#standdeck">StandDeck</a>
+      <a href="#talk">말로 시켜</a><a href="#editbox">에딧 박스</a><a href="#review">그려서 고쳐</a><a href="#desks">여러 샷</a><a href="#check">확인까지</a><a href="#files">파일 정리</a><a href="#anywhere">어디서든</a><a href="#engine">엔진</a><a href="#download">다운로드</a><a href="#standdeck">StandDeck</a>
     </nav>
     <a class="lang" href="/en/" lang="en" onclick="try{localStorage.setItem('lc.lang','en')}catch(e){}">English</a>
   </header>
@@ -222,6 +238,19 @@ footer { border-top: 1px solid var(--line); padding-block: 26px 40px; font: 400 
         <div class="me">좋아. 그레인도 플레이트랑 맞춰줘</div>
         <div class="ai">플레이트 그레인을 분석해서 Grain(레퍼런스에 맞추기)을 붙였어.</div>
       </div>
+    </section>
+
+    <section class="ebox" id="editbox">
+      <span class="tag" style="background:#a97bf5">EDIT BOX</span>
+      <h2>편집이 통째로 노드 하나</h2>
+      <p class="lede">에딧 박스는 클립을 층층이 담은 노드예요. 편집 프로그램을 따로 여는 게 아니라, 편집이 노드 그래프 안에 들어 있어요. 그래서 자르고 붙이는 일과 합성을 한 파일에서 같이 해요.</p>
+      <div class="strip" aria-hidden="true"><div class="node io">클립들</div><div class="wire"></div><div class="node eb">에딧 박스</div><div class="wire"></div><div class="node fx">Grade</div><div class="wire"></div><div class="node io">Write</div></div>
+      <ol class="eb3">
+        <li><figure class="shot"><img src="img/editbox-node.jpg" width="1000" height="1485" alt="노드 그래프: 클립 다섯 개가 든 에딧 박스 Edit1 아래로 Grade와 Grain이 이어진 모습" loading="lazy"></figure><b><i>1</i>밖에서 보면 노드 하나</b><span>Merge나 Grade처럼 선으로 이어져요. 밑에 Grade를 하나 걸면 편집 전체에 걸려요.</span></li>
+        <li><figure class="shot"><img src="img/editbox-timeline.jpg" width="1400" height="1736" alt="뷰어 아래에 열린 Edit Timeline: 클립 다섯 개가 층마다 놓인 모습" loading="lazy"></figure><b><i>2</i>펼치면 타임라인</b><span>박스의 필름 아이콘을 누르면 열려요. 자르고, 밀고, 순서를 바꾸고, 소리도 넣어요.</span></li>
+        <li><figure class="shot"><img src="img/editbox-inside.jpg" width="1000" height="1485" alt="클립 red_desert 안: Read, Grade, Blur 노드와 Exit 버튼" loading="lazy"></figure><b><i>3</i>클립 안은 다시 노드</b><span>박스에서 클립을 더블클릭하면 그 클립의 노드로 들어가요. 그 자리에서 합성하고 Exit으로 나오면 편집에 바로 보여요.</span></li>
+      </ol>
+      <ul class="also"><li>노드 그래프에서 이미지를 여러 개 고르고 <kbd>E</kbd>: 한 박스에 담겨요</li><li>박스를 복사하면 편집 두 번째 버전. 뷰어 1, 2에 걸고 와이프로 비교해요</li><li>박스 제목을 더블클릭하면 풀려서, 속에 든 Read와 Merge가 그대로 보여요</li></ul>
     </section>
 
     <section class="sec flip" id="review">
