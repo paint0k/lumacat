@@ -1,1 +1,1 @@
-ccbd96ce1f0c0d2cbed48a53fbe66519bf5f98dfed7af5230d4e67dc88d43c0c  Lumacat-mac-arm64.zip
+353d952b8630db794f2e0835cbc241e1ebe6aa9e177de74c5886cfa46f69caa6  Lumacat-mac-arm64.zip
